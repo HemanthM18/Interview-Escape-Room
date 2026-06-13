@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SQL Vault | INTERVIEW_ESCAPE_ROOM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Geist:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-sm { text-shadow: 0 0 10px rgba(208,188,255,0.4); }
+        .laser-border { border: 1px solid transparent; background: linear-gradient(theme('colors.surface-container'), theme('colors.surface-container')) padding-box, linear-gradient(to right, theme('colors.primary'), theme('colors.secondary')) border-box; }
+        .glass-panel { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .scanline { background: linear-gradient(to bottom, transparent 50%, rgba(208, 188, 255, 0.05) 50%); background-size: 100% 4px; }
+        .syntax-keyword { color: #d0bcff; font-weight: 700; }
+        .syntax-string { color: #ffb0cd; }
+        .syntax-function { color: #adc6ff; }
+        .syntax-comment { color: #958ea0; font-style: italic; }
+        @keyframes pulse-slow { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+        .animate-pulse-slow { animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-container": "#1a1f30",
+                "surface-variant": "#2f3446",
+                "on-primary-fixed": "#23005c",
+                "primary-fixed-dim": "#d0bcff",
+                "tertiary-container": "#f751a1",
+                "on-primary-fixed-variant": "#5516be",
+                "surface-container-highest": "#2f3446",
+                "on-secondary": "#002e6a",
+                "secondary-fixed-dim": "#adc6ff",
+                "on-secondary-fixed-variant": "#004395",
+                "primary": "#d0bcff",
+                "outline-variant": "#494454",
+                "inverse-surface": "#dee1f9",
+                "inverse-primary": "#6d3bd7",
+                "surface": "#0e1323",
+                "secondary-fixed": "#d8e2ff",
+                "on-error-container": "#ffdad6",
+                "on-primary": "#3c0091",
+                "on-surface-variant": "#cbc3d7",
+                "error": "#ffb4ab",
+                "on-tertiary-fixed": "#3e0022",
+                "on-tertiary-container": "#570032",
+                "on-error": "#690005",
+                "on-background": "#dee1f9",
+                "surface-bright": "#34394a",
+                "primary-container": "#a078ff",
+                "on-tertiary-fixed-variant": "#8c0053",
+                "on-tertiary": "#640039",
+                "error-container": "#93000a",
+                "surface-container-high": "#25293a",
+                "primary-fixed": "#e9ddff",
+                "on-secondary-container": "#e6ecff",
+                "background": "#0e1323",
+                "surface-dim": "#0e1323",
+                "secondary-container": "#0566d9",
+                "secondary": "#adc6ff",
+                "inverse-on-surface": "#2b3041",
+                "on-surface": "#dee1f9",
+                "on-secondary-fixed": "#001a42",
+                "tertiary": "#ffb0cd",
+                "surface-container-low": "#161b2b",
+                "tertiary-fixed": "#ffd9e4",
+                "outline": "#958ea0",
+                "tertiary-fixed-dim": "#ffb0cd",
+                "surface-tint": "#d0bcff",
+                "surface-container-lowest": "#080d1d",
+                "on-primary-container": "#340080"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "md": "24px",
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "xs": "4px",
+                "margin-desktop": "64px",
+                "base": "8px",
+                "xl": "80px",
+                "sm": "12px",
+                "lg": "48px"
+            },
+            "fontFamily": {
+                "label-mono": ["JetBrains Mono"],
+                "headline-lg": ["Space Grotesk"],
+                "headline-xl": ["Space Grotesk"],
+                "body-md": ["Geist"],
+                "headline-md": ["Space Grotesk"],
+                "headline-xl-mobile": ["Space Grotesk"],
+                "body-lg": ["Geist"]
+            },
+            "fontSize": {
+                "label-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "headline-xl-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(208,188,255,0.1)] flex justify-between items-center h-16 px-gutter z-50 transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">INTERVIEW_ESCAPE_ROOM</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<div class="flex flex-col items-end">
+<span class="font-label-mono text-label-mono text-primary">XP: 25,400</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant">LEVEL 42</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary hover:glow-sm transition-all cursor-pointer" data-icon="account_circle">account_circle</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary hover:glow-sm transition-all cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary hover:glow-sm transition-all cursor-pointer" data-icon="settings">settings</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-104px)] w-64 bg-surface-container-lowest/60 backdrop-blur-2xl border-r border-white/5 flex flex-col py-md px-base z-40 hidden md:flex">
+<div class="mb-lg px-base">
+<h2 class="font-headline-sm text-headline-sm text-secondary tracking-tight">COMMAND CENTER</h2>
+<p class="font-label-mono text-label-mono text-on-surface-variant mt-xs">SECTOR 7-G ACTIVE</p>
+</div>
+<nav class="flex-1 space-y-base">
+<a class="flex items-center gap-md px-base py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors duration-200 font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+                Mission Sectors
+            </a>
+<a class="flex items-center gap-md px-base py-sm rounded-lg text-primary bg-primary/10 border-r-2 border-primary transition-colors duration-200 font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined" data-icon="view_in_ar">view_in_ar</span>
+                Training Holodeck
+            </a>
+<a class="flex items-center gap-md px-base py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors duration-200 font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+                Tech Arsenal
+            </a>
+<a class="flex items-center gap-md px-base py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors duration-200 font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+                Intel Archives
+            </a>
+<a class="flex items-center gap-md px-base py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors duration-200 font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+                Leaderboard
+            </a>
+</nav>
+<div class="mt-auto pt-md border-t border-white/5 space-y-base">
+<a class="flex items-center gap-md px-base py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+                System Logs
+            </a>
+<a class="flex items-center gap-md px-base py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+                Support
+            </a>
+<button class="w-full mt-md bg-primary text-on-primary py-sm rounded-lg font-bold tracking-wider hover:brightness-110 transition-all shadow-[0_0_10px_rgba(208,188,255,0.3)]">
+                DEPLOY MISSION
+            </button>
+</div>
+</aside>
+<!-- Main Content: SQL Vault -->
+<main class="md:ml-64 pt-16 pb-10 min-h-screen">
+<div class="p-gutter max-w-[1440px] mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-lg">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-primary tracking-tight">SQL Vault</h1>
+<p class="text-on-surface-variant font-body-lg max-w-2xl mt-xs">Decrypt the encrypted records within the main server node. Execute precise queries to extract the mission-critical datasets.</p>
+</div>
+<div class="flex items-center gap-md">
+<div class="glass-panel px-md py-sm rounded-xl flex items-center gap-base">
+<span class="material-symbols-outlined text-secondary" data-icon="timer">timer</span>
+<span class="font-label-mono text-label-mono text-secondary">08:42 REMAINING</span>
+</div>
+<div class="glass-panel px-md py-sm rounded-xl flex items-center gap-base">
+<span class="material-symbols-outlined text-tertiary" data-icon="psychology">psychology</span>
+<span class="font-label-mono text-label-mono text-tertiary">2 HINTS AVAILABLE</span>
+</div>
+</div>
+</div>
+<!-- Dashboard Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-md h-[700px]">
+<!-- Database Schema Sidebar (Bento Piece) -->
+<div class="lg:col-span-3 flex flex-col gap-md">
+<div class="glass-panel rounded-xl flex-1 flex flex-col overflow-hidden">
+<div class="p-md border-b border-white/10 bg-white/5 flex items-center justify-between">
+<span class="font-label-mono text-label-mono text-primary">DATABASE_SCHEMA</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="refresh">refresh</span>
+</div>
+<div class="flex-1 overflow-y-auto p-md space-y-md">
+<!-- Table Item -->
+<details class="group" open="">
+<summary class="flex items-center gap-base cursor-pointer list-none hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm transition-transform group-open:rotate-90" data-icon="chevron_right">chevron_right</span>
+<span class="material-symbols-outlined text-secondary" data-icon="table_chart">table_chart</span>
+<span class="font-label-mono text-label-mono font-bold uppercase">Encrypted_Assets</span>
+</summary>
+<ul class="ml-8 mt-base space-y-xs font-label-mono text-[12px] text-on-surface-variant">
+<li class="flex justify-between py-1 border-b border-white/5 border-dashed">
+<span>asset_id</span>
+<span class="opacity-50">UUID</span>
+</li>
+<li class="flex justify-between py-1 border-b border-white/5 border-dashed">
+<span>asset_name</span>
+<span class="opacity-50">VARCHAR</span>
+</li>
+<li class="flex justify-between py-1 border-b border-white/5 border-dashed text-primary">
+<span>decryption_key</span>
+<span class="opacity-50">HASH</span>
+</li>
+<li class="flex justify-between py-1 border-b border-white/5 border-dashed">
+<span>security_level</span>
+<span class="opacity-50">INT</span>
+</li>
+</ul>
+</details>
+<!-- Table Item -->
+<details class="group">
+<summary class="flex items-center gap-base cursor-pointer list-none hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm transition-transform group-open:rotate-90" data-icon="chevron_right">chevron_right</span>
+<span class="material-symbols-outlined text-secondary" data-icon="table_chart">table_chart</span>
+<span class="font-label-mono text-label-mono font-bold uppercase">Agent_Logs</span>
+</summary>
+<ul class="ml-8 mt-base space-y-xs font-label-mono text-[12px] text-on-surface-variant">
+<li class="flex justify-between py-1 border-b border-white/5 border-dashed">
+<span>log_id</span>
+<span class="opacity-50">INT</span>
+</li>
+<li class="flex justify-between py-1">
+<span>timestamp</span>
+<span class="opacity-50">DATETIME</span>
+</li>
+</ul>
+</details>
+</div>
+</div>
+<!-- Small Bento Card: Visual decoration / Server Status -->
+<div class="glass-panel rounded-xl p-md flex items-center justify-between border-l-4 border-primary">
+<div class="flex flex-col">
+<span class="font-label-mono text-[10px] text-on-surface-variant">NODE_STATUS</span>
+<span class="font-label-mono text-label-mono text-primary">ACTIVE // SYNCED</span>
+</div>
+<div class="flex gap-1">
+<div class="w-1.5 h-6 bg-primary rounded-full animate-pulse"></div>
+<div class="w-1.5 h-6 bg-primary/40 rounded-full"></div>
+<div class="w-1.5 h-6 bg-primary/20 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Central SQL Editor & Result Panel -->
+<div class="lg:col-span-9 flex flex-col gap-md">
+<!-- Editor Panel -->
+<div class="glass-panel rounded-xl flex-1 flex flex-col overflow-hidden laser-border shadow-[0_0_20px_rgba(208,188,255,0.05)]">
+<!-- Toolbar -->
+<div class="p-sm bg-surface-container-high flex items-center justify-between border-b border-white/10">
+<div class="flex items-center gap-md">
+<div class="flex gap-1.5 px-base">
+<div class="w-2.5 h-2.5 rounded-full bg-error/50"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-secondary/50"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/50"></div>
+</div>
+<span class="font-label-mono text-label-mono text-on-surface-variant">query_terminal.sql</span>
+</div>
+<button class="flex items-center gap-base bg-primary text-on-primary px-lg py-1.5 rounded-lg font-bold text-label-mono hover:scale-[1.02] active:scale-[0.98] transition-all group" onclick="runQuery()">
+<span class="material-symbols-outlined group-hover:animate-spin" data-icon="play_arrow">play_arrow</span>
+                                RUN QUERY
+                            </button>
+</div>
+<!-- Editor Canvas -->
+<div class="flex-1 relative font-label-mono bg-surface-container-lowest/80 overflow-hidden scanline">
+<div class="absolute left-0 top-0 bottom-0 w-12 bg-surface-container text-on-surface-variant text-right py-md pr-3 text-[12px] opacity-30 select-none">
+                                1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10
+                            </div>
+<div class="ml-12 p-md text-body-md h-full focus:outline-none overflow-y-auto whitespace-pre leading-relaxed" contenteditable="true" spellcheck="false">
+<span class="syntax-keyword">SELECT</span> asset_name, decryption_key
+<span class="syntax-keyword">FROM</span> Encrypted_Assets
+<span class="syntax-keyword">WHERE</span> security_level &gt; <span class="syntax-string">5</span>
+<span class="syntax-keyword">ORDER BY</span> asset_id <span class="syntax-keyword">DESC</span>;
+                            </div>
+<!-- Holographic overlay -->
+<div class="absolute top-md right-md pointer-events-none opacity-20">
+<img alt="SQL Logo" class="w-24 h-24 blur-sm" data-alt="A stylized glowing holographic database icon representing a futuristic SQL server environment. The icon is rendered in neon purples and cyberspace blues, featuring floating data nodes and shimmering digital particles in a professional glassmorphism tech-stack aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzTB0UF67E90kckLBPrZRmRCOwJo2eVowyI-dfiKhEnpqU1dXAx5XGePY-EPjcs-xiNKovZOboLr1JNls2uigL4kpuGIrpFXQDjmzwQsnSe5xJ5ArlrzjNn9ogArN7Kc3Ui1KL7vIGMugBbrmbiiDLPEK1oBfyTxMUT-4IwQNFMAAw0294Guf_ue2SUW7IYuBAbOKJ3-iSIhVA7Jsyhzq3TjO9SrU4YdKDFpF6UYGPwXSQBsnbhmWv79RKKWqk9GRN5vUszDEOudA"/>
+</div>
+</div>
+</div>
+<!-- Bottom Result Panel (Bento) -->
+<div class="glass-panel rounded-xl h-48 flex flex-col overflow-hidden">
+<div class="px-md py-sm bg-surface-container-high border-b border-white/10 flex items-center gap-base">
+<span class="material-symbols-outlined text-secondary" data-icon="terminal">terminal</span>
+<span class="font-label-mono text-label-mono text-secondary">QUERY_OUTPUT</span>
+</div>
+<div class="flex-1 p-md overflow-y-auto bg-surface-container-lowest/50 font-label-mono text-sm" id="output-canvas">
+<div class="flex items-center gap-md text-on-surface-variant">
+<span class="text-secondary">[OK]</span>
+<span>Query executed in 14ms. 2 rows affected.</span>
+</div>
+<table class="w-full mt-md text-left border-collapse">
+<thead class="text-on-surface-variant border-b border-white/10">
+<tr>
+<th class="py-2 px-2 font-medium">asset_name</th>
+<th class="py-2 px-2 font-medium">decryption_key</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="py-2 px-2">Project_Eclipse_v2</td>
+<td class="py-2 px-2 font-mono text-primary">A9-F2-33-00-B1</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+<td class="py-2 px-2">Neural_Link_Protocol</td>
+<td class="py-2 px-2 font-mono text-primary">CD-55-12-88-EF</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md mt-lg">
+<div class="glass-panel p-md rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<div>
+<div class="text-[10px] text-on-surface-variant font-label-mono uppercase">Current Multiplier</div>
+<div class="font-headline-md text-headline-md font-bold text-primary">2.4x</div>
+</div>
+</div>
+<div class="glass-panel p-md rounded-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="task_alt">task_alt</span>
+</div>
+<div>
+<div class="text-[10px] text-on-surface-variant font-label-mono uppercase">Objectives Met</div>
+<div class="font-headline-md text-headline-md font-bold text-secondary">3 / 5</div>
+</div>
+</div>
+<div class="glass-panel p-md rounded-xl flex items-center gap-md lg:col-span-2 relative overflow-hidden group">
+<div class="flex-1 pr-md">
+<div class="text-[10px] text-on-surface-variant font-label-mono uppercase mb-xs">System Synchronization</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-right from-primary to-secondary w-[68%] group-hover:w-[72%] transition-all duration-1000 shadow-[0_0_8px_rgba(208,188,255,0.5)]"></div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">68%</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 w-full h-10 bg-surface-container-highest border-t border-tertiary/20 flex items-center justify-between px-gutter z-50 overflow-hidden font-label-mono text-label-mono animate-pulse-slow">
+<div class="text-tertiary">PROTOCOL V.2.4.0-ENCRYPTED</div>
+<div class="hidden md:flex gap-lg items-center text-on-surface-variant">
+<span class="hover:text-tertiary-fixed transition-colors cursor-default">SYSTEM: OPTIMAL</span>
+<span class="hover:text-tertiary-fixed transition-colors cursor-default">ENCRYPTION: AES-256</span>
+<span class="hover:text-tertiary-fixed transition-colors cursor-default">LATENCY: 14MS</span>
+</div>
+</footer>
+<script>
+        function runQuery() {
+            const output = document.getElementById('output-canvas');
+            const originalContent = output.innerHTML;
+            
+            // Show loading state
+            output.innerHTML = `
+                <div class="flex items-center gap-md text-primary animate-pulse">
+                    <span class="material-symbols-outlined animate-spin" data-icon="settings_slow_motion">settings_slow_motion</span>
+                    <span>PROCESSING VAULT QUERY...</span>
+                </div>
+            `;
+            
+            // Fake execution time
+            setTimeout(() => {
+                output.innerHTML = originalContent;
+                // Add a new "Success" flash effect
+                const flash = document.createElement('div');
+                flash.className = 'fixed inset-0 pointer-events-none bg-primary/10 transition-opacity duration-300 opacity-100';
+                document.body.appendChild(flash);
+                setTimeout(() => flash.style.opacity = '0', 50);
+                setTimeout(() => flash.remove(), 400);
+            }, 800);
+        }
+
+        // Add some atmospheric console logging
+        console.log("%c SQL VAULT SYSTEM INITIALIZED ", "background: #d0bcff; color: #000; font-weight: bold; padding: 4px;");
+        console.log("%c [PROTOCOL] Monitoring node sector 7-G...", "color: #adc6ff;");
+    </script>
+</body></html>

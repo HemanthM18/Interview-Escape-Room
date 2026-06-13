@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Room Selection Map | Interview Escape Room</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(208, 188, 255, 0.3);
+        }
+        .laser-border {
+            position: relative;
+        }
+        .laser-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, #d0bcff, #0566d9, #f751a1);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        .laser-border:hover::after {
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+        .scanline {
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.05) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            background-size: 100% 4px;
+        }
+        @keyframes flow {
+            from { stroke-dashoffset: 100; }
+            to { stroke-dashoffset: 0; }
+        }
+        .path-active {
+            stroke-dasharray: 10;
+            animation: flow 5s linear infinite;
+        }
+        .glass-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-shimmer::before {
+            content: '';
+            position: absolute;
+            top: -150%;
+            left: -150%;
+            width: 300%;
+            height: 300%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.05), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+        }
+        .glass-shimmer:hover::before {
+            top: 150%;
+            left: 150%;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#23005c",
+                      "primary-fixed-dim": "#d0bcff",
+                      "outline-variant": "#494454",
+                      "surface-container-lowest": "#080d1d",
+                      "primary-fixed": "#e9ddff",
+                      "tertiary-container": "#f751a1",
+                      "secondary-container": "#0566d9",
+                      "secondary-fixed": "#d8e2ff",
+                      "on-primary": "#3c0091",
+                      "on-background": "#dee1f9",
+                      "surface-container-low": "#161b2b",
+                      "on-primary-fixed-variant": "#5516be",
+                      "on-surface": "#dee1f9",
+                      "on-tertiary-fixed-variant": "#8c0053",
+                      "primary": "#d0bcff",
+                      "inverse-on-surface": "#2b3041",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed": "#ffd9e4",
+                      "surface-bright": "#34394a",
+                      "on-tertiary-container": "#570032",
+                      "background": "#0e1323",
+                      "primary-container": "#a078ff",
+                      "surface": "#0e1323",
+                      "on-secondary-fixed-variant": "#004395",
+                      "on-tertiary-fixed": "#3e0022",
+                      "surface-container-highest": "#2f3446",
+                      "tertiary": "#ffb0cd",
+                      "on-secondary": "#002e6a",
+                      "on-surface-variant": "#cbc3d7",
+                      "outline": "#958ea0",
+                      "surface-variant": "#2f3446",
+                      "surface-tint": "#d0bcff",
+                      "on-error-container": "#ffdad6",
+                      "secondary": "#adc6ff",
+                      "surface-container": "#1a1f30",
+                      "inverse-surface": "#dee1f9",
+                      "on-secondary-container": "#e6ecff",
+                      "surface-container-high": "#25293a",
+                      "on-error": "#690005",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "on-primary-container": "#340080",
+                      "inverse-primary": "#6d3bd7",
+                      "on-secondary-fixed": "#001a42",
+                      "error-container": "#93000a",
+                      "tertiary-fixed-dim": "#ffb0cd",
+                      "surface-dim": "#0e1323",
+                      "on-tertiary": "#640039"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "48px",
+                      "xs": "4px",
+                      "margin-desktop": "64px",
+                      "xl": "80px",
+                      "sm": "12px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "md": "24px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "body-md": ["Geist"],
+                      "label-mono": ["JetBrains Mono"],
+                      "body-lg": ["Geist"],
+                      "headline-xl": ["Space Grotesk"],
+                      "headline-xl-mobile": ["Space Grotesk"],
+                      "headline-md": ["Space Grotesk"],
+                      "headline-lg": ["Space Grotesk"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-xl-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- Top Navigation Anchor -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 max-w-[1440px] left-1/2 -translate-x-1/2 bg-surface/10 backdrop-blur-md border-b border-outline-variant/20 shadow-[0_0_15px_rgba(208,188,255,0.1)]">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold tracking-tighter text-primary">Interview Escape Room</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3 px-4 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/30">
+<span class="text-label-mono font-label-mono text-tertiary">XP 12,450</span>
+<div class="w-px h-4 bg-outline-variant/50"></div>
+<span class="text-label-mono font-label-mono text-primary">LEVEL 24</span>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</nav>
+<!-- Side Navigation Anchor -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-lg z-40 bg-surface-container-lowest/80 backdrop-blur-xl border-r border-outline-variant/20 shadow-[5px_0_30px_rgba(0,0,0,0.5)] w-72 pt-32">
+<div class="mb-12">
+<p class="text-label-mono font-label-mono text-primary tracking-widest uppercase">OPERATIVE</p>
+<h2 class="text-headline-md font-headline-md text-on-surface mt-1">Commander Avatar</h2>
+<p class="text-body-md font-body-md text-on-surface-variant/70 text-xs">Current Room: Encryption Vault</p>
+</div>
+<div class="flex flex-col gap-2">
+<button class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:bg-primary/10 hover:text-primary transition-all duration-200 group">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-mono font-label-mono group-hover:translate-x-1 duration-300">Command Center</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3 rounded-lg bg-secondary-container/30 text-secondary border-l-4 border-secondary font-bold group">
+<span class="material-symbols-outlined" data-icon="videogame_asset">videogame_asset</span>
+<span class="text-label-mono font-label-mono group-hover:translate-x-1 duration-300">Training Holodeck</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:bg-primary/10 hover:text-primary transition-all duration-200 group">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="text-label-mono font-label-mono group-hover:translate-x-1 duration-300">Live Missions</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:bg-primary/10 hover:text-primary transition-all duration-200 group">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="text-label-mono font-label-mono group-hover:translate-x-1 duration-300">Leaderboard</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:bg-primary/10 hover:text-primary transition-all duration-200 group">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="text-label-mono font-label-mono group-hover:translate-x-1 duration-300">Tech Arsenal</span>
+</button>
+</div>
+<div class="mt-auto flex flex-col gap-2">
+<button class="flex items-center gap-4 px-4 py-2 text-on-surface-variant/40 hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-mono font-label-mono">Settings</span>
+</button>
+<button class="flex items-center gap-4 px-4 py-2 text-on-surface-variant/40 hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-label-mono font-label-mono">Support</span>
+</button>
+<button class="mt-4 w-full py-4 bg-primary text-on-primary font-bold rounded-lg neon-glow hover:scale-[1.02] transition-transform active:scale-95">
+                DEPLOY MISSION
+            </button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-72 mt-20 p-md h-[calc(100vh-80px)] overflow-y-auto relative bg-[#0b1020]">
+<!-- Background Grid Pattern -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#d0bcff 1px, transparent 1px); background-size: 40px 40px;"></div>
+<!-- HUD Header -->
+<header class="relative z-10 flex justify-between items-end mb-12 max-w-6xl mx-auto">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Sector: Preparation</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mt-2">Navigate the digital labyrinth to unlock the HR Sanctuary. Each room challenges specific technical nodes of your operative skill set.</p>
+</div>
+<div class="flex gap-8 items-center bg-surface-container-low p-6 rounded-xl border border-outline-variant/20 backdrop-blur-md">
+<div class="flex flex-col gap-1">
+<span class="text-label-mono font-label-mono text-on-surface-variant text-[10px] uppercase tracking-tighter">System Completion</span>
+<div class="flex items-center gap-4">
+<div class="w-48 h-2 bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="h-full bg-secondary w-[15%] shadow-[0_0_8px_#adc6ff]"></div>
+</div>
+<span class="text-headline-md font-headline-md text-secondary">15%</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 text-right border-l border-outline-variant/20 pl-8">
+<span class="text-label-mono font-label-mono text-on-surface-variant text-[10px] uppercase tracking-tighter">Time to Breach</span>
+<span class="text-headline-md font-headline-md text-tertiary tracking-widest">48:12:05</span>
+</div>
+</div>
+</header>
+<!-- Room Selection Map Content -->
+<div class="relative z-10 max-w-6xl mx-auto h-[600px] mt-12">
+<!-- Connecting Paths (SVG) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" viewbox="0 0 1000 600">
+<path class="path-active" d="M 200 150 L 500 150" fill="none" stroke="#d0bcff" stroke-width="2"></path>
+<path d="M 500 150 L 800 150" fill="none" stroke="#494454" stroke-dasharray="5,5" stroke-width="2"></path>
+<path class="path-active" d="M 500 150 L 350 350" fill="none" opacity="0.5" stroke="#d0bcff" stroke-width="2"></path>
+<path d="M 350 350 L 650 350" fill="none" stroke="#494454" stroke-dasharray="5,5" stroke-width="2"></path>
+<path d="M 650 350 L 500 500" fill="none" stroke="#494454" stroke-dasharray="5,5" stroke-width="2"></path>
+</svg>
+<!-- Room Nodes -->
+<!-- 1. Aptitude Room (Unlocked/Completed) -->
+<div class="absolute left-[10%] top-[15%] group">
+<div class="relative w-64 p-6 bg-surface-container-low/80 backdrop-blur-md rounded-xl border border-primary/40 laser-border glass-shimmer cursor-pointer transform transition-all duration-500 hover:-translate-y-2">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/20 rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+</div>
+<span class="text-label-mono font-label-mono px-2 py-0.5 bg-primary/20 text-primary text-[10px] rounded">COMPLETED</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Aptitude Room</h3>
+<p class="text-label-mono font-label-mono text-on-surface-variant text-xs mb-4">LOGIC &amp; REASONING</p>
+<div class="flex justify-between items-center mt-auto">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-surface bg-surface-bright flex items-center justify-center text-[8px]">JD</div>
+<div class="w-6 h-6 rounded-full border-2 border-surface bg-surface-bright flex items-center justify-center text-[8px]">MK</div>
+</div>
+<span class="text-label-mono font-label-mono text-primary text-[10px]">1,200 XP REWARDED</span>
+</div>
+</div>
+</div>
+<!-- 2. Java Lab (Active) -->
+<div class="absolute left-[40%] top-[15%] group">
+<div class="relative w-64 p-6 bg-secondary-container/10 backdrop-blur-md rounded-xl border-2 border-secondary neon-glow laser-border glass-shimmer cursor-pointer transform transition-all duration-500 hover:-translate-y-2">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-secondary text-on-secondary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest animate-pulse">CURRENT OBJECTIVE</div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary/20 rounded-lg text-secondary">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</div>
+<span class="text-label-mono font-label-mono px-2 py-0.5 bg-secondary/20 text-secondary text-[10px] rounded">IN PROGRESS</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Java Lab</h3>
+<p class="text-label-mono font-label-mono text-on-surface-variant text-xs mb-4">OBJECT ORIENTED OPS</p>
+<div class="w-full h-1 bg-surface-container-highest rounded-full mb-4">
+<div class="h-full bg-secondary w-1/2"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-label-mono font-label-mono text-on-surface-variant text-[10px]">DIFFICULTY: HARD</span>
+<span class="material-symbols-outlined text-secondary text-sm">rocket_launch</span>
+</div>
+</div>
+</div>
+<!-- 3. DSA Dungeon (Locked) -->
+<div class="absolute left-[70%] top-[15%] group grayscale opacity-50">
+<div class="relative w-64 p-6 bg-surface-container-low/40 backdrop-blur-sm rounded-xl border border-outline-variant/30 cursor-not-allowed">
+<div class="absolute inset-0 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant/20" data-icon="lock">lock</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-surface-container-highest rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface-variant mb-2">DSA Dungeon</h3>
+<p class="text-label-mono font-label-mono text-on-surface-variant/40 text-xs mb-4">ALGORITHMIC MASTERY</p>
+<p class="text-label-mono font-label-mono text-[9px] text-error">UNLOCK Java Lab TO ACCESS</p>
+</div>
+</div>
+<!-- 4. SQL Vault (Unlocked but not started) -->
+<div class="absolute left-[25%] top-[50%] group">
+<div class="relative w-64 p-6 bg-surface-container-low/80 backdrop-blur-md rounded-xl border border-outline-variant/40 glass-shimmer cursor-pointer transform transition-all duration-500 hover:-translate-y-2">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary/20 rounded-lg text-tertiary">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+</div>
+<span class="text-label-mono font-label-mono px-2 py-0.5 bg-outline-variant/20 text-on-surface-variant text-[10px] rounded">AVAILABLE</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">SQL Vault</h3>
+<p class="text-label-mono font-label-mono text-on-surface-variant text-xs mb-4">DATA EXTRACTION</p>
+<button class="w-full py-2 bg-surface-container-highest text-label-mono text-[10px] rounded hover:bg-tertiary hover:text-on-tertiary transition-colors">INITIALIZE</button>
+</div>
+</div>
+<!-- 5. Debug Chamber (Locked) -->
+<div class="absolute left-[55%] top-[50%] group grayscale opacity-50">
+<div class="relative w-64 p-6 bg-surface-container-low/40 backdrop-blur-sm rounded-xl border border-outline-variant/30 cursor-not-allowed">
+<div class="absolute inset-0 flex items-center justify-center z-10">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant/20" data-icon="lock">lock</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-surface-container-highest rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="bug_report">bug_report</span>
+</div>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface-variant mb-2">Debug Chamber</h3>
+<p class="text-label-mono font-label-mono text-on-surface-variant/40 text-xs mb-4">SYSTEM STABILIZATION</p>
+</div>
+</div>
+<!-- 6. HR Room (The Boss) -->
+<div class="absolute left-[40%] top-[78%] group">
+<div class="relative w-64 p-8 bg-surface-container-lowest border-2 border-tertiary-container/30 rounded-xl overflow-hidden grayscale opacity-30">
+<!-- Corner Brackets -->
+<div class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-tertiary-container"></div>
+<div class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-tertiary-container"></div>
+<div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-tertiary-container"></div>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-tertiary-container"></div>
+<div class="flex flex-col items-center text-center gap-4">
+<span class="material-symbols-outlined text-tertiary-container text-5xl" data-icon="stars">stars</span>
+<div>
+<h3 class="text-headline-md font-headline-md text-tertiary-container">HR Room</h3>
+<p class="text-label-mono font-label-mono text-[10px] text-on-surface-variant/60 uppercase mt-1">FINAL EVALUATION</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Command Strip -->
+<footer class="fixed bottom-0 w-full py-4 px-margin-desktop flex justify-between items-center text-[10px] bg-surface-container-lowest border-t border-outline-variant/10 z-50">
+<div class="flex items-center gap-6">
+<span class="text-label-mono font-label-mono text-on-surface-variant/40">© 2124 CYBER-RECRUIT COMMAND</span>
+<div class="flex gap-4">
+<a class="text-label-mono font-label-mono text-on-surface-variant/40 hover:text-tertiary transition-colors" href="#">PROTOCOL_v2.1</a>
+<a class="text-label-mono font-label-mono text-on-surface-variant/40 hover:text-tertiary transition-colors" href="#">SYSTEM_STATUS</a>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="text-label-mono font-label-mono text-secondary">UPLINK_STABLE // SECURE_LINE_09</span>
+</div>
+</footer>
+<script>
+        // Atmospheric interaction: subtle node movement
+        document.addEventListener('mousemove', (e) => {
+            const nodes = document.querySelectorAll('.glass-shimmer');
+            const x = (e.clientX - window.innerWidth / 2) / 100;
+            const y = (e.clientY - window.innerHeight / 2) / 100;
+            
+            nodes.forEach(node => {
+                node.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // Initialize progress simulation
+        console.log('Cyber-Recruit System Initialized...');
+        console.log('Operative: Commander Avatar');
+        console.log('Objective: Room Selection Map Loaded');
+    </script>
+</body></html>

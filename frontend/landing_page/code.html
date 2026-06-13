@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Interview Escape Room | Operative Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=JetBrains+Mono:wght@400..700&amp;family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#23005c",
+                    "primary-fixed-dim": "#d0bcff",
+                    "outline-variant": "#494454",
+                    "surface-container-lowest": "#080d1d",
+                    "primary-fixed": "#e9ddff",
+                    "tertiary-container": "#f751a1",
+                    "secondary-container": "#0566d9",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-primary": "#3c0091",
+                    "on-background": "#dee1f9",
+                    "surface-container-low": "#161b2b",
+                    "on-primary-fixed-variant": "#5516be",
+                    "on-surface": "#dee1f9",
+                    "on-tertiary-fixed-variant": "#8c0053",
+                    "primary": "#d0bcff",
+                    "inverse-on-surface": "#2b3041",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#ffd9e4",
+                    "surface-bright": "#34394a",
+                    "on-tertiary-container": "#570032",
+                    "background": "#0e1323",
+                    "primary-container": "#a078ff",
+                    "surface": "#0e1323",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-tertiary-fixed": "#3e0022",
+                    "surface-container-highest": "#2f3446",
+                    "tertiary": "#ffb0cd",
+                    "on-secondary": "#002e6a",
+                    "on-surface-variant": "#cbc3d7",
+                    "outline": "#958ea0",
+                    "surface-variant": "#2f3446",
+                    "surface-tint": "#d0bcff",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#adc6ff",
+                    "surface-container": "#1a1f30",
+                    "inverse-surface": "#dee1f9",
+                    "on-secondary-container": "#e6ecff",
+                    "surface-container-high": "#25293a",
+                    "on-error": "#690005",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-primary-container": "#340080",
+                    "inverse-primary": "#6d3bd7",
+                    "on-secondary-fixed": "#001a42",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "surface-dim": "#0e1323",
+                    "on-tertiary": "#640039"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "xs": "4px",
+                    "margin-desktop": "64px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "md": "24px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Geist"],
+                    "label-mono": ["JetBrains Mono"],
+                    "body-lg": ["Geist"],
+                    "headline-xl": ["Space Grotesk"],
+                    "headline-xl-mobile": ["Space Grotesk"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1020;
+            color: #dee1f9;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .laser-border {
+            position: relative;
+        }
+        .laser-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, #d0bcff, #adc6ff);
+            z-index: -1;
+            border-radius: inherit;
+            opacity: 0.3;
+        }
+
+        .glow-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(208, 188, 255, 0.2);
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 25px rgba(208, 188, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        .glow-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: 0.5s;
+        }
+        .glow-button:hover::before {
+            left: 100%;
+        }
+
+        .corner-bracket {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: #d0bcff;
+        }
+        .cb-tl { top: -4px; left: -4px; border-top: 2px solid; border-left: 2px solid; }
+        .cb-tr { top: -4px; right: -4px; border-top: 2px solid; border-right: 2px solid; }
+        .cb-bl { bottom: -4px; left: -4px; border-bottom: 2px solid; border-left: 2px solid; }
+        .cb-br { bottom: -4px; right: -4px; border-bottom: 2px solid; border-right: 2px solid; }
+
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(208, 188, 255, 0.05) 50%, rgba(0, 0, 0, 0) 100%);
+            opacity: 0.1;
+            position: absolute;
+            bottom: 100%;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { bottom: 100%; }
+            100% { bottom: -100%; }
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(208, 188, 255, 0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 max-w-[1440px] mx-auto bg-surface/10 backdrop-blur-md dark:bg-surface/10 border-b border-outline-variant/20 shadow-[0_0_15px_rgba(208,188,255,0.1)]">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold tracking-tighter text-primary dark:text-primary-fixed-dim">Interview Escape Room</span>
+</div>
+<nav class="hidden md:flex items-center gap-base">
+<a class="px-4 py-2 text-label-mono font-label-mono text-primary dark:text-primary-fixed-dim border-b-2 border-primary transition-all duration-300" href="#">Command Center</a>
+<a class="px-4 py-2 text-label-mono font-label-mono text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Live Missions</a>
+<a class="px-4 py-2 text-label-mono font-label-mono text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Tech Arsenal</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="flex flex-col items-end">
+<span class="text-label-mono font-label-mono text-primary text-[10px]">LEVEL 24</span>
+<span class="text-label-mono font-label-mono text-on-surface-variant text-[10px]">XP 12,450</span>
+</div>
+<div class="flex items-center gap-4 text-primary">
+<button class="material-symbols-outlined hover:scale-110 transition-transform" data-icon="notifications">notifications</button>
+<div class="w-10 h-10 rounded-full border border-primary/30 p-0.5">
+<img alt="Player Profile" class="w-full h-full rounded-full object-cover" data-alt="A futuristic portrait of a high-tech software developer operative wearing glowing augmented reality eyewear. The setting is a dark, sleek command center with subtle purple and blue neon lighting. The aesthetic is clean and professional, using a cyberpunk glassmorphism style with soft depth-of-field effects. The lighting emphasizes the intelligent and determined expression of the character." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkjMOLacwHvC-WOX7xSVTWj1n550uPWsgWl3Cbs9qW-d-DKdffY4ZAH3aPxYXvEVUVzOxLLy8v8XqW7vJMSl83_Vr8YkD6dk6KIanisVGpt-ekbILolFdaJpcVGjv0ZbpGN4T6Qhy0G1zCOeO82MAx1WvQU1-bX4RXEMzvQjVow4lwrHIfuTqWqSqNjkPU6S_qPck-Y6Sc7q9kZrkOSLTJ9XekhrTDYMImbK6eBzQlCE8lQfYNpASgykavIUYVFmBK06vqKT3bRF0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Side Navigation (Web) -->
+<aside class="fixed left-0 top-0 h-full hidden lg:flex flex-col p-lg z-40 bg-surface-container-lowest/80 backdrop-blur-xl border-r border-outline-variant/20 shadow-[5px_0_30px_rgba(0,0,0,0.5)] w-72 pt-32">
+<div class="flex items-center gap-4 mb-xl px-4">
+<div class="w-12 h-12 bg-primary-container rounded-lg flex items-center justify-center text-on-primary-container shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</div>
+<div>
+<h3 class="text-label-mono font-label-mono font-bold text-primary">OPERATIVE</h3>
+<p class="text-[10px] text-on-surface-variant/70 uppercase tracking-widest">Encryption Vault</p>
+</div>
+</div>
+<nav class="space-y-2 flex-grow">
+<a class="flex items-center gap-4 px-4 py-3 bg-secondary-container/30 text-secondary dark:text-secondary-fixed-dim border-l-4 border-secondary font-bold transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-mono font-label-mono">Command Center</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant/70 hover:bg-primary/10 hover:text-primary hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="videogame_asset">videogame_asset</span>
+<span class="text-label-mono font-label-mono">Training Holodeck</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant/70 hover:bg-primary/10 hover:text-primary hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="text-label-mono font-label-mono">Live Missions</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant/70 hover:bg-primary/10 hover:text-primary hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="text-label-mono font-label-mono">Leaderboard</span>
+</a>
+</nav>
+<div class="mt-auto pt-lg space-y-2">
+<button class="w-full py-4 bg-primary text-on-primary font-headline-md text-sm tracking-tighter rounded-lg glow-button mb-lg">
+                DEPLOY MISSION
+            </button>
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant/70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="settings">settings</span>
+<span class="text-label-mono font-label-mono text-xs">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-2 text-on-surface-variant/70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="help">help</span>
+<span class="text-label-mono font-label-mono text-xs">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:pl-72 pt-32 pb-xl px-6 md:px-margin-desktop min-h-screen relative overflow-hidden">
+<div class="scanline"></div>
+<!-- Hero Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center mb-xl">
+<div class="lg:col-span-7 space-y-lg relative z-20">
+<div class="space-y-4">
+<span class="text-label-mono font-label-mono text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">SYSTEM ACCESS GRANTED</span>
+<h1 class="text-headline-xl font-headline-xl text-primary-fixed leading-tight max-w-2xl">
+                        Escape the building by clearing <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">software engineering</span> interview challenges.
+                    </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl">
+                        An immersive, high-stakes technical simulator where your coding skills are the only way out. Conquer the Encryption Vault, bypass the Firewall, and reach the Rooftop.
+                    </p>
+</div>
+<div class="flex flex-wrap gap-md">
+<button class="px-xl py-md bg-primary text-on-primary font-headline-md rounded-lg glow-button text-lg flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
+                        START GAME
+                    </button>
+<button class="px-xl py-md border border-primary/30 text-primary font-headline-md rounded-lg hover:bg-primary/10 transition-all text-lg flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                        CONTINUE GAME
+                    </button>
+</div>
+</div>
+<!-- Stylized Building Visual -->
+<div class="lg:col-span-5 relative hidden lg:block">
+<div class="relative w-full aspect-[4/5] glass-card rounded-2xl overflow-hidden laser-border group">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-1000" data-alt="A towering, futuristic cyberpunk corporate skyscraper at night, glowing with intricate purple and blue neon circuits embedded in its glass facade. The building features multiple layers of translucent floors and holographic security barriers. Low-angle perspective looking up from the entrance, where soft fog and rain create atmospheric light reflections on a dark metallic ground. The mood is mysterious and high-tech." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvpN29XQJ03LnXSnMdgpwsEcQwZzJ-XR6MWezmJsPjQJeCWjKW5uJxTI9jUXCOClz4t0OWyTX36w1HfO7WzKUcIv_t2G2i2C4Q36Kdbe2zNoiwRRCXeAIFcsoAG8eZwkYREtHYCRjJQ1EpP9bwNQcUyqM5moMVybrMBh7tHD7wJmcEh8S0fmWO_2czbwGJwbGRrRR39EpGkQcmuhqDN6sfKmT1QKrClLIcVGqIhuxqPDcj5P-xwmKA4SBjSg16TDl3ZtuTV0_HoNc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<!-- Decorative HUD elements -->
+<div class="absolute top-base left-base right-base flex justify-between p-base">
+<div class="text-label-mono font-label-mono text-secondary text-[10px] animate-pulse">SCANNING ARCHITECTURE...</div>
+<div class="text-label-mono font-label-mono text-secondary text-[10px]">V3.4.19</div>
+</div>
+<div class="absolute bottom-base left-base right-base p-md glass-card rounded-xl border border-primary/20 backdrop-blur-md">
+<div class="flex justify-between items-end">
+<div>
+<div class="text-label-mono font-label-mono text-primary text-xs mb-1">CURRENT LOCATION</div>
+<div class="text-headline-md font-headline-md text-white">THE LOBBY</div>
+</div>
+<div class="text-right">
+<div class="text-label-mono font-label-mono text-secondary text-xs mb-1">THREAT LEVEL</div>
+<div class="text-headline-md font-headline-md text-secondary">LOW</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Stats & Content -->
+<section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-gutter mb-xl">
+<!-- Personal Progress Stats -->
+<div class="md:col-span-2 lg:col-span-2 glass-card rounded-2xl p-md relative group">
+<div class="corner-bracket cb-tl"></div><div class="corner-bracket cb-tr"></div>
+<div class="corner-bracket cb-bl"></div><div class="corner-bracket cb-br"></div>
+<h3 class="text-headline-md font-headline-md text-primary mb-md flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                    OPERATIVE PROGRESS
+                </h3>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-label-mono font-label-mono mb-2">
+<span class="text-on-surface-variant">Algorithms Mastery</span>
+<span class="text-primary">82%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden flex gap-1 p-0.5 border border-outline-variant/30">
+<div class="h-full w-[82%] bg-primary rounded-full shadow-[0_0_10px_rgba(208,188,255,0.5)]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-label-mono font-label-mono mb-2">
+<span class="text-on-surface-variant">System Design Logic</span>
+<span class="text-secondary">45%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden flex gap-1 p-0.5 border border-outline-variant/30">
+<div class="h-full w-[45%] bg-secondary rounded-full shadow-[0_0_10px_rgba(173,198,255,0.5)]"></div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-md pt-4 border-t border-outline-variant/10">
+<div class="text-center">
+<div class="text-headline-md font-headline-md text-white">12</div>
+<div class="text-label-mono font-label-mono text-[10px] text-on-surface-variant uppercase">Rooms Cleared</div>
+</div>
+<div class="text-center border-x border-outline-variant/10 px-md">
+<div class="text-headline-md font-headline-md text-white">1,4k</div>
+<div class="text-label-mono font-label-mono text-[10px] text-on-surface-variant uppercase">Lines Pushed</div>
+</div>
+<div class="text-center">
+<div class="text-headline-md font-headline-md text-white">99%</div>
+<div class="text-label-mono font-label-mono text-[10px] text-on-surface-variant uppercase">Success Rate</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Mini Leaderboard -->
+<div class="glass-card rounded-2xl p-md relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2 opacity-10">
+<span class="material-symbols-outlined text-6xl" data-icon="military_tech">military_tech</span>
+</div>
+<h3 class="text-label-mono font-label-mono text-secondary mb-md tracking-tighter font-bold">TOP OPERATIVES</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-3 border-b border-outline-variant/10 pb-3">
+<span class="text-label-mono font-label-mono text-tertiary">01</span>
+<div class="w-8 h-8 rounded bg-surface-container-highest border border-tertiary/30"></div>
+<div class="flex-grow">
+<div class="text-label-mono font-label-mono text-sm">Ghost_Dev</div>
+</div>
+<div class="text-label-mono font-label-mono text-xs text-on-surface-variant">24.5k</div>
+</div>
+<div class="flex items-center gap-3 border-b border-outline-variant/10 pb-3">
+<span class="text-label-mono font-label-mono text-primary">02</span>
+<div class="w-8 h-8 rounded bg-surface-container-highest border border-primary/30"></div>
+<div class="flex-grow">
+<div class="text-label-mono font-label-mono text-sm">Mainframe_</div>
+</div>
+<div class="text-label-mono font-label-mono text-xs text-on-surface-variant">22.1k</div>
+</div>
+<div class="flex items-center gap-3 border-b border-outline-variant/10 pb-3">
+<span class="text-label-mono font-label-mono text-primary">03</span>
+<div class="w-8 h-8 rounded bg-surface-container-highest border border-primary/30"></div>
+<div class="flex-grow">
+<div class="text-label-mono font-label-mono text-sm">Cipher_P</div>
+</div>
+<div class="text-label-mono font-label-mono text-xs text-on-surface-variant">20.8k</div>
+</div>
+<button class="w-full py-2 text-label-mono font-label-mono text-[10px] text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest">
+                        View Full Rankings
+                    </button>
+</div>
+</div>
+<!-- Achievement Preview -->
+<div class="glass-card rounded-2xl p-md border-l-4 border-tertiary shadow-lg shadow-tertiary/5 relative">
+<h3 class="text-label-mono font-label-mono text-tertiary mb-base font-bold flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="stars">stars</span>
+                    LATEST DECODING
+                </h3>
+<div class="space-y-4">
+<div class="relative h-24 rounded-lg bg-surface-container-low border border-outline-variant/20 flex items-center justify-center shimmer">
+<span class="material-symbols-outlined text-4xl text-tertiary/40" data-icon="lock_open">lock_open</span>
+</div>
+<div>
+<p class="text-headline-md font-headline-md text-white text-sm mb-1">Recursive Breakthrough</p>
+<p class="text-body-md font-body-md text-on-surface-variant text-xs">Successfully bypassed the O(n²) trap in the Binary Woods.</p>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="text-label-mono font-label-mono text-[10px] text-on-surface-variant">2 HOURS AGO</span>
+<span class="text-label-mono font-label-mono text-[10px] px-2 py-1 bg-tertiary/10 text-tertiary rounded">+500 XP</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Room Preview Cards -->
+<section class="mb-xl">
+<h2 class="text-headline-lg font-headline-lg text-primary mb-lg">CHALLENGE TIERS</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Tier 1 -->
+<div class="group relative glass-card rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-500">
+<div class="h-32 bg-surface-container-highest relative">
+<img class="w-full h-full object-cover opacity-30 grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A macro shot of glowing green and blue motherboard circuits with digital binary data streaming over them. The lighting is low and focused, highlighting the precise hardware paths. The style is technical and futuristic, fitting for a low-level computer engineering challenge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4Ksho_O_625oZCHXnqj4I1vunU87hU2O_bdlpUoqWi50itZFXHgzw4xGS14sqKCo6COm0jXD3rGwXS9cko8vOt_vEBczciEv7P-OGUmsv6XzjndG_CdQVS7Vp30_Mn_CoAbajrimKSiNPTl7WsEHYNm6QsoAqTt31CJ0GDoOK92LioyUWUMOWPDaRqWo1Mz3Saw-6W5moch_dMYrBvZqlIgr4J3D7D-6wk_1TEQxEucwhiN9xkZGW2x2nDI7IlROYlakIV2ErS2A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute top-4 left-4 text-label-mono font-label-mono bg-on-background/10 backdrop-blur-md px-2 py-1 rounded text-xs text-white">LVL 1-5</div>
+</div>
+<div class="p-md">
+<h4 class="text-headline-md font-headline-md text-white mb-2">The Basement</h4>
+<p class="text-body-md font-body-md text-on-surface-variant text-sm mb-lg">Fundamental data structures and script optimization. Get the power back on.</p>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-background bg-primary-container"></div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-secondary-container"></div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-surface-container-highest flex items-center justify-center text-[10px] text-on-surface">+12k</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Tier 2 -->
+<div class="group relative glass-card rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-500 laser-border">
+<div class="h-32 bg-surface-container-highest relative">
+<img class="w-full h-full object-cover opacity-40 grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A massive server room with rows of dark server racks, illuminated by pulsing purple and cyan light strips. In the air, holographic data visualizations float, showing server load and network traffic. The atmosphere is professional yet high-stakes, like a critical data center under siege." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6Y44qtNBC0PJ2vmjpTIymUWm83qYY9GZQ3zrzqyiDlek9nEGouSj1Pb9O1zhs1KZSiaAQLCQcD-QqWEMjxQJtO377kK5TFWrkOGu-lv894dJHUFewzrG5m-6tpPdqJxq4Yux9sXVqkitd4kp8cF6DnIMgQbVEKGcPDWhikZgnO95yENvAWD0zQGRPAk5sU-kDl-KXPv4QslS0YG4DV3UhzEzioirx49eiYjxBcm5HRF1cBY3p0fFQ8zzqXU0iZB4Ei2P-fQiWcAA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute top-4 left-4 text-label-mono font-label-mono bg-primary/20 backdrop-blur-md px-2 py-1 rounded text-xs text-primary border border-primary/30">LVL 6-15</div>
+</div>
+<div class="p-md">
+<h4 class="text-headline-md font-headline-md text-primary mb-2">Mainframe Hub</h4>
+<p class="text-body-md font-body-md text-on-surface-variant text-sm mb-lg">Complex system design and multi-threaded processing. Stabilize the core.</p>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-background bg-primary-container"></div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-secondary-container"></div>
+<div class="w-8 h-8 rounded-full border-2 border-background bg-surface-container-highest flex items-center justify-center text-[10px] text-on-surface">+8k</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform" data-icon="lock">lock</span>
+</div>
+</div>
+</div>
+<!-- Tier 3 -->
+<div class="group relative glass-card rounded-2xl overflow-hidden hover:scale-[1.02] transition-all duration-500 opacity-60">
+<div class="h-32 bg-surface-container-highest relative">
+<img class="w-full h-full object-cover opacity-30 grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A wide digital landscape representing a massive global network, with glowing connections reaching into the clouds. The perspective is ethereal and vast, with a central white light suggesting the ultimate 'Rooftop' goal. Deep space blues and purples dominate the palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvuVY2ZI7-X1tzXMtkYqOPAHas9wlGFwGhoBZFAWzOjLhOsoGE04sJio9mjIZvT35Xy2mebfT2Us477n-b90-lnBltJpLjjcHoxStmWwClffXpMpcEujbVi1PazZWMw0_Q3kdmO4jvcz7C50hZMItoZp8tqBrC1WxjXJhP8Qa8ttGjp5bgWHAo9GTLJlpQCWzIrZdf9fJ-xVtlhf1Lbq-tdWqcLP2-JvpqLVXLDe5dEd5-D9hwwGibYUYhqtiqbAEKnLeRoCxJOSM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute top-4 left-4 text-label-mono font-label-mono bg-on-background/10 backdrop-blur-md px-2 py-1 rounded text-xs text-white">LVL 16+</div>
+</div>
+<div class="p-md">
+<h4 class="text-headline-md font-headline-md text-on-surface-variant mb-2">The Rooftop</h4>
+<p class="text-body-md font-body-md text-on-surface-variant/60 text-sm mb-lg">Architectural scaling and distributed consensus. Secure the extraction.</p>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-background bg-surface-container-highest"></div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/40" data-icon="lock">lock</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-4 px-margin-desktop flex justify-between items-center text-[10px] border-t border-outline-variant/10 bg-surface-container-lowest dark:bg-surface-container-lowest relative z-50">
+<div class="text-on-surface-variant/40 font-label-mono uppercase tracking-[0.2em]">© 2124 CYBER-RECRUIT COMMAND</div>
+<div class="flex gap-lg items-center">
+<div class="flex gap-md">
+<a class="text-label-mono font-label-mono text-on-surface-variant/40 hover:text-tertiary transition-colors" href="#">PROTOCOL_v2.1</a>
+<a class="text-label-mono font-label-mono text-on-surface-variant/40 hover:text-tertiary transition-colors" href="#">SYSTEM_STATUS</a>
+<a class="text-label-mono font-label-mono text-on-surface-variant/40 hover:text-tertiary transition-colors" href="#">ENCRYPTION_KEY</a>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-label-mono font-label-mono uppercase">System Online</span>
+</div>
+</div>
+</footer>
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant/20 flex justify-around items-center py-4 z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-label-mono">COMMAND</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant/60">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="text-[10px] font-label-mono">MISSIONS</span>
+</button>
+<button class="w-12 h-12 -mt-10 bg-primary rounded-full flex items-center justify-center text-on-primary shadow-lg shadow-primary/40">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant/60">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="text-[10px] font-label-mono">RANK</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant/60">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-label-mono">PROFILE</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions and atmospheric effects
+        document.querySelectorAll('.glow-button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95', 'opacity-80');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95', 'opacity-80');
+            });
+        });
+
+        // Matrix-like typing effect for some labels
+        const labels = document.querySelectorAll('.text-label-mono.animate-pulse');
+        labels.forEach(label => {
+            const originalText = label.innerText;
+            label.addEventListener('mouseenter', () => {
+                let iterations = 0;
+                const interval = setInterval(() => {
+                    label.innerText = originalText.split("")
+                        .map((char, index) => {
+                            if(index < iterations) return originalText[index];
+                            return String.fromCharCode(65 + Math.floor(Math.random() * 26));
+                        })
+                        .join("");
+                    if(iterations >= originalText.length) clearInterval(interval);
+                    iterations += 1/3;
+                }, 30);
+            });
+        });
+    </script>
+</body></html>

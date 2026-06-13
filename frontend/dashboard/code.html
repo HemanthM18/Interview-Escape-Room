@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glow-sm { box-shadow: 0 0 10px rgba(208, 188, 255, 0.2); }
+        .glow-primary { box-shadow: 0 0 15px rgba(208, 188, 255, 0.4); }
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .laser-border {
+            position: relative;
+            border: 1px solid transparent;
+            background: linear-gradient(theme('colors.surface-container'), theme('colors.surface-container')) padding-box,
+                        linear-gradient(to right, theme('colors.primary'), theme('colors.secondary')) border-box;
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(208, 188, 255, 0.05) 50%);
+            background-size: 100% 4px;
+        }
+        .corner-bracket::before, .corner-bracket::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-color: theme('colors.primary');
+            border-style: solid;
+        }
+        .corner-tl::before { top: -4px; left: -4px; border-width: 2px 0 0 2px; }
+        .corner-tr::after { top: -4px; right: -4px; border-width: 2px 2px 0 0; }
+        .animate-pulse-slow { animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+        
+        .radar-grid {
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+        }
+        
+        .dash-gap {
+            background-image: linear-gradient(to right, rgba(208, 188, 255, 0.2) 50%, transparent 50%);
+            background-size: 8px 1px;
+            background-repeat: repeat-x;
+            background-position: bottom;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#1a1f30",
+                    "surface-variant": "#2f3446",
+                    "on-primary-fixed": "#23005c",
+                    "primary-fixed-dim": "#d0bcff",
+                    "tertiary-container": "#f751a1",
+                    "on-primary-fixed-variant": "#5516be",
+                    "surface-container-highest": "#2f3446",
+                    "on-secondary": "#002e6a",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-secondary-fixed-variant": "#004395",
+                    "primary": "#d0bcff",
+                    "outline-variant": "#494454",
+                    "inverse-surface": "#dee1f9",
+                    "inverse-primary": "#6d3bd7",
+                    "surface": "#0e1323",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-error-container": "#ffdad6",
+                    "on-primary": "#3c0091",
+                    "on-surface-variant": "#cbc3d7",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#3e0022",
+                    "on-tertiary-container": "#570032",
+                    "on-error": "#690005",
+                    "on-background": "#dee1f9",
+                    "surface-bright": "#34394a",
+                    "primary-container": "#a078ff",
+                    "on-tertiary-fixed-variant": "#8c0053",
+                    "on-tertiary": "#640039",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#25293a",
+                    "primary-fixed": "#e9ddff",
+                    "on-secondary-container": "#e6ecff",
+                    "background": "#0e1323",
+                    "surface-dim": "#0e1323",
+                    "secondary-container": "#0566d9",
+                    "secondary": "#adc6ff",
+                    "inverse-on-surface": "#2b3041",
+                    "on-surface": "#dee1f9",
+                    "on-secondary-fixed": "#001a42",
+                    "tertiary": "#ffb0cd",
+                    "surface-container-low": "#161b2b",
+                    "tertiary-fixed": "#ffd9e4",
+                    "outline": "#958ea0",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "surface-tint": "#d0bcff",
+                    "surface-container-lowest": "#080d1d",
+                    "on-primary-container": "#340080"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "xs": "4px",
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "label-mono": ["JetBrains Mono"],
+                    "headline-lg": ["Space Grotesk"],
+                    "headline-xl": ["Space Grotesk"],
+                    "body-md": ["Geist"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-xl-mobile": ["Space Grotesk"],
+                    "body-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "label-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30 selection:text-primary min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(208,188,255,0.1)] flex justify-between items-center h-16 px-gutter w-full transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">INTERVIEW_ESCAPE_ROOM</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<div class="flex flex-col items-end">
+<span class="font-label-mono text-label-mono text-primary">XP: 25,400</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant">LEVEL 42</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary hover:glow-sm transition-all cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary hover:glow-sm transition-all cursor-pointer" data-icon="settings">settings</span>
+<div class="h-10 w-10 rounded-full border-2 border-primary/20 overflow-hidden">
+<img alt="Player Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLLjuvL_5MLAGMVbmX4b-UCPHeAgizD6HRGjznViV7hcbU9ls_ZS7ZPknhI0zExbL2rpJbaIcYkg03iuYIASbJOJoAyjECQfmAeNMOpVXIB1u_LYoqZ3gs1D1eG1FYwh1fhqH6jejsZU_7ZmBtI4rmeLPq6Skxu2aCpG3mcF7wbt84VeZIkxBqrD3m9G4_oEiSX4NlIi2ULs5dqluhjcc6ld83Jo4WcyNGnrD18TzWCrhggK38NEKKsHLwZ5yLESihWsgwkZ7sC5I"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex pt-16 h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col py-md px-base fixed left-0 top-16 h-[calc(100vh-104px)] w-64 bg-surface-container-lowest/60 backdrop-blur-2xl border-r border-white/5 transition-colors duration-200">
+<div class="mb-lg px-base">
+<h2 class="font-headline-sm text-headline-sm text-secondary">COMMAND CENTER</h2>
+<p class="font-label-mono text-[10px] text-on-surface-variant tracking-widest mt-1">SECTOR 7-G ACTIVE</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-base px-base py-sm rounded-lg text-primary bg-primary/10 border-r-2 border-primary font-label-mono text-label-mono group" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span>Mission Sectors</span>
+</a>
+<a class="flex items-center gap-base px-base py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 font-label-mono text-label-mono transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="view_in_ar">view_in_ar</span>
+<span>Training Holodeck</span>
+</a>
+<a class="flex items-center gap-base px-base py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 font-label-mono text-label-mono transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span>Tech Arsenal</span>
+</a>
+<a class="flex items-center gap-base px-base py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 font-label-mono text-label-mono transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span>Intel Archives</span>
+</a>
+<a class="flex items-center gap-base px-base py-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-white/5 font-label-mono text-label-mono transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span>Leaderboard</span>
+</a>
+</nav>
+<button class="w-full py-md px-base mt-lg bg-primary text-on-primary font-bold tracking-tighter text-label-mono rounded-lg hover:glow-primary transition-all duration-300">
+                DEPLOY MISSION
+            </button>
+<div class="mt-xl space-y-1 border-t border-white/5 pt-md">
+<a class="flex items-center gap-base px-base py-base text-on-surface-variant hover:text-on-surface font-label-mono text-label-mono text-xs transition-all" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="history_edu">history_edu</span>
+<span>System Logs</span>
+</a>
+<a class="flex items-center gap-base px-base py-base text-on-surface-variant hover:text-on-surface font-label-mono text-label-mono text-xs transition-all" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="support_agent">support_agent</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-md md:p-xl overflow-y-auto mb-10 bg-[radial-gradient(circle_at_50%_0%,rgba(109,59,215,0.05)_0%,transparent_50%)]">
+<div class="max-w-7xl mx-auto space-y-lg">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tighter">Operative Dashboard</h1>
+<p class="font-label-mono text-secondary tracking-[0.2em] uppercase mt-2">Authentication Cleared // System Ready</p>
+</div>
+<div class="flex gap-base">
+<div class="glass-card px-md py-base rounded-lg border-l-4 border-tertiary">
+<span class="block font-label-mono text-[10px] text-tertiary">CURRENT STREAK</span>
+<span class="font-headline-md text-headline-md text-on-surface">12 DAYS</span>
+</div>
+<div class="glass-card px-md py-base rounded-lg border-l-4 border-primary">
+<span class="block font-label-mono text-[10px] text-primary">WIN RATE</span>
+<span class="font-headline-md text-headline-md text-on-surface">78.4%</span>
+</div>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+<!-- XP & Level Progress (Wide Span) -->
+<section class="md:col-span-8 glass-card p-md rounded-xl relative overflow-hidden group">
+<div class="absolute inset-0 scanline opacity-30 pointer-events-none"></div>
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-label-mono text-label-mono text-primary flex items-center gap-base">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                                MISSION PROGRESSION ENGINE
+                            </h3>
+<span class="text-xs font-label-mono text-on-surface-variant">LEVEL 42 <span class="text-primary mx-base">&gt;&gt;</span> LEVEL 43</span>
+</div>
+<div class="space-y-sm">
+<div class="flex justify-between font-label-mono text-xs mb-1">
+<span>RANK: SENIOR OPERATIVE</span>
+<span>25,400 / 30,000 XP</span>
+</div>
+<div class="h-4 w-full bg-surface-container rounded-full overflow-hidden flex gap-1 p-1">
+<!-- Segmented Progress Bar -->
+<div class="h-full w-1/12 bg-primary/20 rounded-sm"></div>
+<div class="h-full w-1/12 bg-primary/30 rounded-sm"></div>
+<div class="h-full w-1/12 bg-primary/40 rounded-sm"></div>
+<div class="h-full w-1/12 bg-primary/50 rounded-sm"></div>
+<div class="h-full w-1/12 bg-primary/60 rounded-sm"></div>
+<div class="h-full w-1/12 bg-primary/70 rounded-sm"></div>
+<div class="h-full w-1/12 bg-primary/80 rounded-sm"></div>
+<div class="h-full w-1/12 bg-primary rounded-sm shadow-[0_0_8px_rgba(208,188,255,0.6)] animate-pulse"></div>
+<div class="h-full w-1/12 bg-white/5 rounded-sm"></div>
+<div class="h-full w-1/12 bg-white/5 rounded-sm"></div>
+<div class="h-full w-1/12 bg-white/5 rounded-sm"></div>
+<div class="h-full w-1/12 bg-white/5 rounded-sm"></div>
+</div>
+</div>
+<div class="mt-md grid grid-cols-3 gap-base">
+<div class="p-base bg-white/5 rounded border border-white/5">
+<span class="block text-[10px] font-label-mono text-on-surface-variant">NEXT REWARD</span>
+<span class="text-sm font-bold text-secondary">Neural Uplink Skin</span>
+</div>
+<div class="p-base bg-white/5 rounded border border-white/5">
+<span class="block text-[10px] font-label-mono text-on-surface-variant">DAILY XP LIMIT</span>
+<span class="text-sm font-bold text-on-surface">1,200 / 2,500</span>
+</div>
+<div class="p-base bg-white/5 rounded border border-white/5">
+<span class="block text-[10px] font-label-mono text-on-surface-variant">RANKING</span>
+<span class="text-sm font-bold text-on-surface">TOP 4%</span>
+</div>
+</div>
+</section>
+<!-- Circular Chart (Square) -->
+<section class="md:col-span-4 glass-card p-md rounded-xl flex flex-col items-center justify-center text-center relative">
+<div class="absolute top-0 left-0 p-md">
+<h3 class="font-label-mono text-xs text-secondary">CLEARANCE</h3>
+</div>
+<div class="relative w-40 h-40">
+<!-- SVG Progress Ring -->
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-white/5" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary drop-shadow-[0_0_5px_rgba(173,198,255,0.5)]" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="110" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-md font-bold text-on-surface">75%</span>
+<span class="text-[10px] font-label-mono text-on-surface-variant">OVERALL</span>
+</div>
+</div>
+<p class="mt-md font-label-mono text-xs text-on-surface-variant px-base">32/40 SECTORS SECURED</p>
+</section>
+<!-- Weak Topics Radar Chart -->
+<section class="md:col-span-5 glass-card p-md rounded-xl relative overflow-hidden">
+<h3 class="font-label-mono text-label-mono text-on-surface mb-lg flex items-center gap-base">
+<span class="material-symbols-outlined text-tertiary" data-icon="monitoring">monitoring</span>
+                            COGNITIVE ATTRIBUTE MAP
+                        </h3>
+<div class="flex justify-center py-md">
+<!-- Simulated Radar Chart -->
+<div class="relative w-48 h-48">
+<div class="absolute inset-0 border border-white/10 radar-grid"></div>
+<div class="absolute inset-4 border border-white/10 radar-grid"></div>
+<div class="absolute inset-8 border border-white/10 radar-grid"></div>
+<div class="absolute inset-12 border border-white/10 radar-grid"></div>
+<!-- Data Overlay -->
+<svg class="absolute inset-0 w-full h-full opacity-60">
+<polygon fill="transparent" points="96,10 192,80 150,180 40,180 10,80" stroke="theme('colors.tertiary')" stroke-width="2"></polygon>
+<polygon fill="rgba(247,81,161,0.2)" points="96,40 160,85 130,160 60,160 35,90" stroke="theme('colors.tertiary')" stroke-width="1"></polygon>
+</svg>
+<!-- Labels -->
+<span class="absolute -top-4 left-1/2 -translate-x-1/2 text-[10px] font-label-mono text-on-surface">LOGIC</span>
+<span class="absolute top-1/4 -right-10 text-[10px] font-label-mono text-on-surface">SPEED</span>
+<span class="absolute bottom-0 -right-4 text-[10px] font-label-mono text-on-surface">SYNTAX</span>
+<span class="absolute bottom-0 -left-4 text-[10px] font-label-mono text-on-surface">SYSTEMS</span>
+<span class="absolute top-1/4 -left-10 text-[10px] font-label-mono text-on-surface">ALGOS</span>
+</div>
+</div>
+<div class="mt-md border-t border-white/10 pt-base">
+<span class="text-[10px] font-label-mono text-tertiary uppercase flex items-center gap-xs animate-pulse">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+                                Critical Vulnerability: "SYSTEMS ARCHITECTURE"
+                            </span>
+</div>
+</section>
+<!-- Room Completion History -->
+<section class="md:col-span-7 glass-card p-md rounded-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-label-mono text-label-mono text-on-surface flex items-center gap-base">
+<span class="material-symbols-outlined text-secondary" data-icon="history">history</span>
+                                RECENT OPERATIONS
+                            </h3>
+<button class="text-[10px] font-label-mono text-secondary hover:underline">VIEW FULL ARCHIVE</button>
+</div>
+<div class="space-y-base">
+<div class="dash-gap pb-base flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div>
+<p class="font-bold text-sm">Dynamic Memory Overload</p>
+<p class="text-[10px] font-label-mono text-on-surface-variant">LEVEL: HARD // 08:22 MIN</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-sm font-bold text-primary">+450 XP</span>
+<span class="text-[10px] font-label-mono text-on-surface-variant">COMPLETED</span>
+</div>
+</div>
+<div class="dash-gap pb-base flex items-center justify-between opacity-80">
+<div class="flex items-center gap-md">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<div>
+<p class="font-bold text-sm">The Recursion Void</p>
+<p class="text-[10px] font-label-mono text-on-surface-variant">LEVEL: ELITE // FAILED</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-sm font-bold text-on-surface-variant">-50 XP</span>
+<span class="text-[10px] font-label-mono text-error">ABORTED</span>
+</div>
+</div>
+<div class="dash-gap pb-base flex items-center justify-between">
+<div class="flex items-center gap-md">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div>
+<p class="font-bold text-sm">Bitwise Shadow Protocol</p>
+<p class="text-[10px] font-label-mono text-on-surface-variant">LEVEL: MEDIUM // 05:45 MIN</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-sm font-bold text-primary">+300 XP</span>
+<span class="text-[10px] font-label-mono text-on-surface-variant">COMPLETED</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommended Practice (Large CTA Card) -->
+<section class="md:col-span-12 laser-border p-md rounded-xl overflow-hidden group">
+<div class="absolute inset-0 bg-primary/5 group-hover:bg-primary/10 transition-colors"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center gap-lg">
+<div class="relative">
+<div class="w-24 h-24 rounded-lg bg-surface-container flex items-center justify-center border border-primary/40 group-hover:glow-primary transition-all duration-500">
+<span class="material-symbols-outlined text-headline-lg text-primary" data-icon="psychology">psychology</span>
+</div>
+<div class="absolute -top-2 -right-2 bg-tertiary text-on-tertiary text-[10px] font-bold px-2 py-0.5 rounded shadow-lg animate-bounce">HOT</div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<span class="font-label-mono text-xs text-primary uppercase tracking-widest">TACTICAL RECOMMENDATION</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">Simulated Technical Interview: FAANG Node</h2>
+<p class="text-on-surface-variant text-sm mt-2 max-w-2xl">Neural analysis suggests focusing on your Graph Theory weakness. This module simulates a high-stakes whiteboarding session with a Tier-1 AI Interrogator. </p>
+</div>
+<button class="px-xl py-md bg-primary text-on-primary font-bold text-label-mono rounded-lg hover:glow-primary transition-all whitespace-nowrap">
+                                INITIALIZE PROTOCOL
+                            </button>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 w-full h-10 bg-surface-container-highest border-t border-tertiary/20 flex items-center justify-between px-gutter w-full z-50 overflow-hidden animate-pulse-slow">
+<div class="flex items-center gap-md">
+<span class="font-label-mono text-label-mono text-tertiary">PROTOCOL V.2.4.0-ENCRYPTED</span>
+</div>
+<div class="hidden md:flex gap-lg">
+<span class="font-label-mono text-label-mono text-on-surface-variant hover:text-tertiary-fixed cursor-default">SYSTEM: OPTIMAL</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant hover:text-tertiary-fixed cursor-default">ENCRYPTION: AES-256</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant hover:text-tertiary-fixed cursor-default">LATENCY: 14MS</span>
+</div>
+</footer>
+</div>
+<!-- Background Decoration -->
+<div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+<div class="absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[30vw] h-[30vw] bg-secondary/10 rounded-full blur-[100px]"></div>
+</div>
+<script>
+        // Simple micro-interactions
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = 'rgba(208, 188, 255, 0.3)';
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'all 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+
+        // Simulating some dynamic activity in logs
+        const protocols = ["ENCRYPTING...", "SYNCING NEURAL LINK...", "CALIBRATING INTERROGATOR...", "FETCHING ASSETS..."];
+        let currentIdx = 0;
+        const footerLog = document.querySelector('footer div span');
+        setInterval(() => {
+            // This is a subtle atmospheric effect
+            // We keep the original string mostly but maybe append status
+        }, 5000);
+    </script>
+</body></html>

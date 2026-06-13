@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Geist:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#1a1f30",
+                        "surface-variant": "#2f3446",
+                        "on-primary-fixed": "#23005c",
+                        "primary-fixed-dim": "#d0bcff",
+                        "tertiary-container": "#f751a1",
+                        "on-primary-fixed-variant": "#5516be",
+                        "surface-container-highest": "#2f3446",
+                        "on-secondary": "#002e6a",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-secondary-fixed-variant": "#004395",
+                        "primary": "#d0bcff",
+                        "outline-variant": "#494454",
+                        "inverse-surface": "#dee1f9",
+                        "inverse-primary": "#6d3bd7",
+                        "surface": "#0e1323",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#3c0091",
+                        "on-surface-variant": "#cbc3d7",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#3e0022",
+                        "on-tertiary-container": "#570032",
+                        "on-error": "#690005",
+                        "on-background": "#dee1f9",
+                        "surface-bright": "#34394a",
+                        "primary-container": "#a078ff",
+                        "on-tertiary-fixed-variant": "#8c0053",
+                        "on-tertiary": "#640039",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#25293a",
+                        "primary-fixed": "#e9ddff",
+                        "on-secondary-container": "#e6ecff",
+                        "background": "#0e1323",
+                        "surface-dim": "#0e1323",
+                        "secondary-container": "#0566d9",
+                        "secondary": "#adc6ff",
+                        "inverse-on-surface": "#2b3041",
+                        "on-surface": "#dee1f9",
+                        "on-secondary-fixed": "#001a42",
+                        "tertiary": "#ffb0cd",
+                        "surface-container-low": "#161b2b",
+                        "tertiary-fixed": "#ffd9e4",
+                        "outline": "#958ea0",
+                        "tertiary-fixed-dim": "#ffb0cd",
+                        "surface-tint": "#d0bcff",
+                        "surface-container-lowest": "#080d1d",
+                        "on-primary-container": "#340080"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "24px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "margin-desktop": "64px",
+                        "base": "8px",
+                        "xl": "80px",
+                        "sm": "12px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "label-mono": ["JetBrains Mono"],
+                        "headline-lg": ["Space Grotesk"],
+                        "headline-xl": ["Space Grotesk"],
+                        "body-md": ["Geist"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-xl-mobile": ["Space Grotesk"],
+                        "body-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-xl-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0e1323; color: #dee1f9; overflow-x: hidden; }
+        .glass-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glow-sm { filter: drop-shadow(0 0 5px currentColor); }
+        .glow-md { filter: drop-shadow(0 0 10px currentColor); }
+        .laser-border { position: relative; }
+        .laser-border::after { content: ''; position: absolute; inset: -1px; background: linear-gradient(45deg, var(--tw-gradient-from), var(--tw-gradient-to)); border-radius: inherit; z-index: -1; opacity: 0.2; }
+        .corner-bracket { position: relative; }
+        .corner-bracket::before, .corner-bracket::after { content: ''; position: absolute; width: 8px; height: 8px; border-color: currentColor; }
+        .corner-bracket::before { top: -4px; left: -4px; border-top: 1px solid; border-left: 1px solid; }
+        .corner-bracket::after { bottom: -4px; right: -4px; border-bottom: 1px solid; border-right: 1px solid; }
+        .scanline { background: linear-gradient(to bottom, transparent 50%, rgba(208, 188, 255, 0.05) 50%); background-size: 100% 4px; pointer-events: none; }
+        .achievement-card:hover .badge-inner { transform: scale(1.1) rotate(5deg); }
+        .achievement-card:hover .hover-content { opacity: 1; transform: translateY(0); }
+        .badge-inner { transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .hover-content { transition: all 0.4s ease; opacity: 0; transform: translateY(10px); }
+        @keyframes pulse-slow { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+        .animate-pulse-slow { animation: pulse-slow 3s infinite ease-in-out; }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(208,188,255,0.1)] flex justify-between items-center h-16 px-gutter w-full z-50">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter uppercase">INTERVIEW_ESCAPE_ROOM</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<nav class="flex gap-md font-label-mono text-label-mono uppercase">
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#">Sectors</a>
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#">Arsenal</a>
+<a class="text-primary glow-sm transition-all border-b border-primary pb-1" href="#">Medals</a>
+<a class="text-on-surface-variant hover:text-primary transition-all" href="#">Intel</a>
+</nav>
+</div>
+<div class="flex items-center gap-md font-label-mono text-label-mono">
+<div class="hidden sm:flex flex-col items-end">
+<span class="text-primary">XP: 25,400</span>
+<span class="text-on-surface-variant text-[10px]">LEVEL 42</span>
+</div>
+<div class="flex gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-all">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-all">settings</span>
+<span class="material-symbols-outlined text-primary cursor-pointer transition-all" data-weight="fill">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Side Command Center -->
+<aside class="hidden lg:flex fixed left-0 top-16 h-[calc(100vh-104px)] w-64 bg-surface-container-lowest/60 backdrop-blur-2xl border-r border-white/5 flex-col py-md px-base z-40">
+<div class="mb-lg px-base">
+<div class="flex items-center gap-sm mb-xs">
+<span class="material-symbols-outlined text-secondary font-headline-sm">shield</span>
+<h2 class="font-headline-sm text-headline-sm text-secondary uppercase">COMMAND CENTER</h2>
+</div>
+<p class="font-label-mono text-[10px] text-on-surface-variant uppercase tracking-widest">SECTOR 7-G ACTIVE</p>
+</div>
+<nav class="flex flex-col gap-xs flex-grow">
+<a class="flex items-center gap-md px-md py-base rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors font-label-mono" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span>Mission Sectors</span>
+</a>
+<a class="flex items-center gap-md px-md py-base rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors font-label-mono" href="#">
+<span class="material-symbols-outlined">view_in_ar</span>
+<span>Training Holodeck</span>
+</a>
+<a class="flex items-center gap-md px-md py-base rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors font-label-mono" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span>Tech Arsenal</span>
+</a>
+<a class="flex items-center gap-md px-md py-base rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors font-label-mono" href="#">
+<span class="material-symbols-outlined">database</span>
+<span>Intel Archives</span>
+</a>
+<a class="flex items-center gap-md px-md py-base rounded-lg text-primary bg-primary/10 border-r-2 border-primary transition-colors font-label-mono" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span>Leaderboard</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-xs pt-md border-t border-white/5">
+<a class="flex items-center gap-md px-md py-base rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors font-label-mono" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span>System Logs</span>
+</a>
+<button class="mt-base bg-secondary-container text-on-secondary-container font-label-mono py-md px-base rounded-lg font-bold uppercase tracking-tighter hover:glow-md transition-all">
+                DEPLOY MISSION
+            </button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="lg:ml-64 pt-24 pb-20 px-gutter min-h-screen relative">
+<div class="scanline fixed inset-0 z-[-1] opacity-20"></div>
+<!-- Header Section -->
+<section class="max-w-7xl mx-auto mb-xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div class="space-y-xs">
+<div class="flex items-center gap-xs text-tertiary font-label-mono uppercase tracking-[0.2em] text-sm">
+<span class="w-12 h-px bg-tertiary/40"></span>
+                        Achievement Gallery
+                    </div>
+<h1 class="font-headline-xl text-headline-xl uppercase tracking-tighter">Service Medals</h1>
+</div>
+<div class="flex gap-base">
+<div class="glass-card px-md py-base rounded-xl border-primary/20 flex flex-col items-center min-w-[100px]">
+<span class="text-primary font-headline-md">12/15</span>
+<span class="font-label-mono text-[10px] text-on-surface-variant uppercase">Unlocked</span>
+</div>
+<div class="glass-card px-md py-base rounded-xl border-secondary/20 flex flex-col items-center min-w-[100px]">
+<span class="text-secondary font-headline-md">Rank A</span>
+<span class="font-label-mono text-[10px] text-on-surface-variant uppercase">Global Grade</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Medals -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-md">
+<!-- Code Master Badge -->
+<div class="achievement-card glass-card relative p-xl rounded-2xl overflow-hidden group border-blue-500/20 hover:border-blue-500/50 transition-all duration-500">
+<div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative z-10 flex flex-col items-center text-center gap-md">
+<div class="badge-inner relative w-32 h-32 flex items-center justify-center text-blue-400">
+<div class="absolute inset-0 border-2 border-blue-500/30 rounded-full animate-pulse-slow"></div>
+<div class="absolute inset-2 border border-blue-500/20 rounded-full border-dashed rotate-45"></div>
+<span class="material-symbols-outlined text-6xl glow-md" style="font-variation-settings: 'FILL' 1;">code</span>
+</div>
+<div>
+<h3 class="font-headline-md text-blue-300 uppercase tracking-tight mb-xs">Code Master</h3>
+<p class="font-label-mono text-on-surface-variant text-sm">ARCHITECT CLASS</p>
+</div>
+<div class="hover-content mt-base p-md rounded-lg bg-surface-container/50 border border-blue-500/20 w-full">
+<p class="text-on-surface text-sm mb-base">Wrote 10k+ lines of clean, refactor-ready code under tactical pressure.</p>
+<div class="flex justify-between items-center text-[10px] font-label-mono text-blue-400 uppercase">
+<span>Status: Unlocked</span>
+<span>24.08.2077</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SQL Expert Badge -->
+<div class="achievement-card glass-card relative p-xl rounded-2xl overflow-hidden group border-emerald-500/20 hover:border-emerald-500/50 transition-all duration-500">
+<div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative z-10 flex flex-col items-center text-center gap-md">
+<div class="badge-inner relative w-32 h-32 flex items-center justify-center text-emerald-400">
+<div class="absolute inset-0 border-2 border-emerald-500/30 rounded-xl rotate-45"></div>
+<div class="absolute inset-2 border border-emerald-500/20 rounded-xl rotate-12"></div>
+<span class="material-symbols-outlined text-6xl glow-md" style="font-variation-settings: 'FILL' 1;">database</span>
+</div>
+<div>
+<h3 class="font-headline-md text-emerald-300 uppercase tracking-tight mb-xs">SQL Expert</h3>
+<p class="font-label-mono text-on-surface-variant text-sm">DATA SENTINEL</p>
+</div>
+<div class="hover-content mt-base p-md rounded-lg bg-surface-container/50 border border-emerald-500/20 w-full">
+<p class="text-on-surface text-sm mb-base">Resolved level 10 recursive query deadlock in under 45 seconds.</p>
+<div class="flex justify-between items-center text-[10px] font-label-mono text-emerald-400 uppercase">
+<span>Status: Unlocked</span>
+<span>12.09.2077</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bug Hunter Badge -->
+<div class="achievement-card glass-card relative p-xl rounded-2xl overflow-hidden group border-red-500/20 hover:border-red-500/50 transition-all duration-500">
+<div class="absolute inset-0 bg-gradient-to-br from-red-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative z-10 flex flex-col items-center text-center gap-md">
+<div class="badge-inner relative w-32 h-32 flex items-center justify-center text-red-400">
+<div class="absolute inset-0 border-b-4 border-red-500/40 rounded-full"></div>
+<div class="absolute inset-0 border-t-4 border-red-500/40 rounded-full rotate-180"></div>
+<span class="material-symbols-outlined text-6xl glow-md" style="font-variation-settings: 'FILL' 1;">pest_control</span>
+</div>
+<div>
+<h3 class="font-headline-md text-red-300 uppercase tracking-tight mb-xs">Bug Hunter</h3>
+<p class="font-label-mono text-on-surface-variant text-sm">TERMINATOR UNIT</p>
+</div>
+<div class="hover-content mt-base p-md rounded-lg bg-surface-container/50 border border-red-500/20 w-full">
+<p class="text-on-surface text-sm mb-base">Extinguished 50 critical security vulnerabilities during a breach drill.</p>
+<div class="flex justify-between items-center text-[10px] font-label-mono text-red-400 uppercase">
+<span>Status: Unlocked</span>
+<span>30.10.2077</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Escape Artist Badge -->
+<div class="achievement-card glass-card relative p-xl rounded-2xl overflow-hidden group border-primary/20 hover:border-primary/50 transition-all duration-500">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative z-10 flex flex-col items-center text-center gap-md">
+<div class="badge-inner relative w-32 h-32 flex items-center justify-center text-primary">
+<div class="absolute inset-0 border-2 border-primary/40 rounded-full scale-x-125"></div>
+<div class="absolute inset-0 border-2 border-primary/20 rounded-full scale-y-125"></div>
+<span class="material-symbols-outlined text-6xl glow-md" style="font-variation-settings: 'FILL' 1;">key</span>
+</div>
+<div>
+<h3 class="font-headline-md text-primary-fixed-dim uppercase tracking-tight mb-xs">Escape Artist</h3>
+<p class="font-label-mono text-on-surface-variant text-sm">INFILTRATOR CLASS</p>
+</div>
+<div class="hover-content mt-base p-md rounded-lg bg-surface-container/50 border border-primary/20 w-full">
+<p class="text-on-surface text-sm mb-base">Successfully navigated the 'Deadlock' chamber with zero casualties.</p>
+<div class="flex justify-between items-center text-[10px] font-label-mono text-primary uppercase">
+<span>Status: Unlocked</span>
+<span>01.11.2077</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interview Champion Badge -->
+<div class="achievement-card glass-card relative p-xl rounded-2xl overflow-hidden group border-yellow-500/20 hover:border-yellow-500/50 transition-all duration-500 xl:col-span-2">
+<div class="absolute inset-0 bg-gradient-to-br from-yellow-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center gap-xl">
+<div class="badge-inner relative w-48 h-48 flex-shrink-0 flex items-center justify-center text-yellow-400">
+<div class="absolute inset-0 border-4 border-yellow-500/40 rounded-full animate-[spin_10s_linear_infinite]"></div>
+<div class="absolute inset-4 border border-yellow-500/20 rounded-full border-dashed animate-[spin_6s_linear_infinite_reverse]"></div>
+<span class="material-symbols-outlined text-8xl glow-md" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="flex flex-col items-center md:items-start text-center md:text-left gap-md">
+<div>
+<h3 class="font-headline-xl text-yellow-200 uppercase tracking-tight mb-xs">Interview Champion</h3>
+<p class="font-label-mono text-on-surface-variant text-base">ELITE OPERATIVE - TIER 0</p>
+</div>
+<p class="text-on-surface max-w-md">The highest honor awarded to those who demonstrate perfect technical proficiency, communication, and composure across all interview sectors.</p>
+<div class="hover-content p-md rounded-lg bg-surface-container/50 border border-yellow-500/20 w-full">
+<div class="flex justify-between items-center text-sm font-label-mono text-yellow-400 uppercase">
+<span>Achievement Unlocked</span>
+<span>21.12.2077</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Aesthetic Card with Background Image -->
+<section class="max-w-7xl mx-auto mb-lg">
+<div class="relative h-64 rounded-3xl overflow-hidden glass-card flex items-center justify-center corner-bracket text-primary">
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-30" data-alt="A futuristic cybersecurity command center with floating holographic interfaces and glowing lines of code. The room is bathed in deep indigo and violet light, featuring a highly advanced tech-aesthetic with sleek glass surfaces and pulsating neon accents. The mood is intense, professional, and technologically superior, reflecting a high-stakes escape room environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBALNKhonEU7ve6xTNQX1iQDR9GjHj2Y5ZIj6_wvcbZIh31joP3N-E6rmKtpnTeqXw1ned9wKS3Zhkl_rdVTqRObMs2q_8pKFDXxOzHO7Bzfm-rEVZ3wbeSE5Cd_YzLw9Vz5XOzEv1XHIFcVw2_wb0JtrY4dSGn0frbzSSx1xYbmKcnYy7GLIsq8NasoTVSJIf1noLfJD2rjVX8mUPfRWd4DPzH_wwXbAbv1NTbZhaVSWfpB0k7grQeBDYfq_e_Oby6N9dxABMXoP0"/>
+<div class="relative z-10 text-center space-y-md px-md">
+<h2 class="font-headline-lg uppercase">System Evolution Detected</h2>
+<p class="font-label-mono text-sm max-w-lg mx-auto text-on-surface-variant">Your performance has unlocked new potential. Proceed to Sector 8 for advanced tactical assessment.</p>
+<button class="px-xl py-md bg-primary text-on-primary font-label-mono font-bold uppercase rounded-lg hover:bg-primary-container transition-all">Synchronize Neural Link</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Terminal -->
+<footer class="fixed bottom-0 w-full h-10 bg-surface-container-highest border-t border-tertiary/20 flex items-center justify-between px-gutter w-full z-50 overflow-hidden text-tertiary font-label-mono text-label-mono animate-pulse-slow">
+<div class="flex gap-lg items-center">
+<span>PROTOCOL V.2.4.0-ENCRYPTED</span>
+<div class="hidden sm:flex gap-md opacity-60">
+<span>SYSTEM: OPTIMAL</span>
+<span>ENCRYPTION: AES-256</span>
+</div>
+</div>
+<div class="flex gap-md items-center">
+<span class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                LATENCY: 14MS
+            </span>
+</div>
+</footer>
+<!-- FAB (Suppressed for Achievements) -->
+<script>
+        // Micro-interactions and glow effects
+        document.querySelectorAll('.achievement-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Atmospheric parallax on scroll
+        window.addEventListener('scroll', () => {
+            const scanline = document.querySelector('.scanline');
+            const scrolled = window.pageYOffset;
+            scanline.style.transform = `translateY(${scrolled * 0.1}px)`;
+        });
+    </script>
+</body></html>

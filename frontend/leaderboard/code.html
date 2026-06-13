@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hall of Operatives | INTERVIEW_ESCAPE_ROOM</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-slow { animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        .glow-sm { filter: drop-shadow(0 0 5px currentColor); }
+        .glow-md { filter: drop-shadow(0 0 10px currentColor); }
+        .laser-border {
+            position: relative;
+            border: 1px solid rgba(208, 188, 255, 0.2);
+        }
+        .laser-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(45deg, #d0bcff, #adc6ff);
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            padding: 1px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .glass-card {
+            background: rgba(26, 31, 48, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(208, 188, 255, 0.05) 50%);
+            background-size: 100% 4px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#1a1f30",
+                    "surface-variant": "#2f3446",
+                    "on-primary-fixed": "#23005c",
+                    "primary-fixed-dim": "#d0bcff",
+                    "tertiary-container": "#f751a1",
+                    "on-primary-fixed-variant": "#5516be",
+                    "surface-container-highest": "#2f3446",
+                    "on-secondary": "#002e6a",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-secondary-fixed-variant": "#004395",
+                    "primary": "#d0bcff",
+                    "outline-variant": "#494454",
+                    "inverse-surface": "#dee1f9",
+                    "inverse-primary": "#6d3bd7",
+                    "surface": "#0e1323",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-error-container": "#ffdad6",
+                    "on-primary": "#3c0091",
+                    "on-surface-variant": "#cbc3d7",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#3e0022",
+                    "on-tertiary-container": "#570032",
+                    "on-error": "#690005",
+                    "on-background": "#dee1f9",
+                    "surface-bright": "#34394a",
+                    "primary-container": "#a078ff",
+                    "on-tertiary-fixed-variant": "#8c0053",
+                    "on-tertiary": "#640039",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#25293a",
+                    "primary-fixed": "#e9ddff",
+                    "on-secondary-container": "#e6ecff",
+                    "background": "#0e1323",
+                    "surface-dim": "#0e1323",
+                    "secondary-container": "#0566d9",
+                    "secondary": "#adc6ff",
+                    "inverse-on-surface": "#2b3041",
+                    "on-surface": "#dee1f9",
+                    "on-secondary-fixed": "#001a42",
+                    "tertiary": "#ffb0cd",
+                    "surface-container-low": "#161b2b",
+                    "tertiary-fixed": "#ffd9e4",
+                    "outline": "#958ea0",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "surface-tint": "#d0bcff",
+                    "surface-container-lowest": "#080d1d",
+                    "on-primary-container": "#340080"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "xs": "4px",
+                    "margin-desktop": "64px",
+                    "base": "8px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "label-mono": ["JetBrains Mono"],
+                    "headline-lg": ["Space Grotesk"],
+                    "headline-xl": ["Space Grotesk"],
+                    "body-md": ["Geist"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-xl-mobile": ["Space Grotesk"],
+                    "body-lg": ["Geist"]
+            },
+            "fontSize": {
+                    "label-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30 selection:text-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_15px_rgba(208,188,255,0.1)] flex justify-between items-center h-16 px-gutter z-50">
+<div class="flex items-center gap-base">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tighter">INTERVIEW_ESCAPE_ROOM</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<div class="flex flex-col items-end">
+<span class="font-label-mono text-label-mono text-primary">XP: 25,400</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant">LEVEL 42</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all cursor-pointer">settings</span>
+<div class="w-10 h-10 rounded-full border border-primary/30 overflow-hidden">
+<img alt="Player Profile Avatar" class="w-full h-full object-cover" data-alt="A futuristic digital portrait of a male operative with glowing circuitry patterns on his neck, set against a dark obsidian background with violet lens flares. The style is high-fidelity cyberpunk with soft neon lighting and deep shadow details, perfectly aligned with a professional yet gamified sci-fi dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1tUE_vJWJHqh2e7jypeCNodCHWxFd2hO-NNnrqvDG5bL79gVWSHUfkkKk1dVw46O5kDRQ9JMmpzWuc7ygNzTj_qsCuVvT8f6ByMwOQF52QArB83jd_BBx0_4GCMDiQl5B8WVe_ORI5R4FwtFPdu4bJ6WXGEldzWfnT3KLa1HMxrr5u7b_A1sD5GqaNn2iv-2oGepxjPLXv_s6GvIhIDQYOif1qK9Iw2-Fu_KcJ-Ut5ZTQdOpLEh3oXbyO8A_BimWKsTHM0-f-8I8"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-16 h-[calc(100vh-104px)] w-64 bg-surface-container-lowest/60 backdrop-blur-2xl border-r border-white/5 flex flex-col py-md px-base hidden md:flex">
+<div class="mb-lg px-base">
+<h2 class="font-headline-sm text-[20px] font-bold text-secondary tracking-tight">COMMAND CENTER</h2>
+<p class="font-label-mono text-[10px] text-primary/60">SECTOR 7-G ACTIVE</p>
+</div>
+<div class="flex flex-col gap-xs flex-1">
+<a class="flex items-center gap-md p-sm rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors duration-200 font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined">explore</span> Mission Sectors
+            </a>
+<a class="flex items-center gap-md p-sm rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors duration-200 font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined">view_in_ar</span> Training Holodeck
+            </a>
+<a class="flex items-center gap-md p-sm rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors duration-200 font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined">terminal</span> Tech Arsenal
+            </a>
+<a class="flex items-center gap-md p-sm rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors duration-200 font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined">database</span> Intel Archives
+            </a>
+<a class="flex items-center gap-md p-sm rounded-lg text-primary bg-primary/10 border-r-2 border-primary transition-colors duration-200 font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined">military_tech</span> Leaderboard
+            </a>
+</div>
+<button class="mt-auto mb-md mx-base bg-primary text-on-primary py-sm px-md rounded-lg font-bold tracking-wider hover:glow-md transition-all">
+            DEPLOY MISSION
+        </button>
+<div class="flex flex-col gap-xs pt-md border-t border-white/5">
+<a class="flex items-center gap-md p-sm rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined text-[18px]">history_edu</span> System Logs
+            </a>
+<a class="flex items-center gap-md p-sm rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined text-[18px]">support_agent</span> Support
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 pb-16 px-gutter min-h-screen">
+<div class="max-w-[1200px] mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-md">
+<div>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-xs">Hall of Operatives</h1>
+<p class="text-on-surface-variant font-body-lg max-w-xl">Only the most efficient coders survive the Sector 7-G trials. Witness the legends of the digital frontier.</p>
+</div>
+<div class="flex p-1 bg-surface-container rounded-lg">
+<button class="px-md py-xs rounded text-label-mono font-label-mono bg-primary text-on-primary shadow-sm transition-all" id="tab-global">GLOBAL</button>
+<button class="px-md py-xs rounded text-label-mono font-label-mono text-on-surface-variant hover:text-on-surface transition-all" id="tab-friends">FRIENDS</button>
+</div>
+</div>
+<!-- Podium / Top 3 -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-xl">
+<!-- Rank 2 -->
+<div class="order-2 md:order-1 flex flex-col items-center justify-end h-full pt-lg">
+<div class="glass-card w-full p-md rounded-xl text-center relative border-t-2 border-secondary/40">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full border-4 border-secondary/20 p-1 bg-background shadow-[0_0_20px_rgba(173,198,255,0.2)]">
+<img alt="Player 2" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a male software engineer with a stoic expression, wearing a high-tech tactical vest with fiber optic glowing trim. The background is a dense grid of neon blue data streams and holographic interfaces in a dark tech-noir setting. High detail, moody lighting, obsidian and blue color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTM-v9HVoaiF31dXS3TBI7TiZ_wnTTW4T3SZybA1UFKNjK5dw6LkIvssbp3BtnLMGuvG6PAMLduaV6h7SQJnL-HtO7vbWUlbymy07mFzfvKwRntUnWN8u_GRJl_NK796_jhwYN9RPPni1iFD04h-_5FoSutAKd25yytBeJ8Xk2ds83pG8XDaBLJfWrmMBvL-cEIYuUjLpkBp7vQ1GWREExeRvx2nIOZTrqqWJ-B16y8A7gOfSThtnMQi_qx2SofB0EzWZW1e7XJkk"/>
+</div>
+<div class="mt-12">
+<span class="font-label-mono text-secondary mb-base inline-block">RANK #2</span>
+<h3 class="font-headline-md text-on-surface">CYBER_PUNK_01</h3>
+<div class="flex justify-center gap-md mt-sm text-label-mono">
+<span class="text-secondary">LVL 88</span>
+<span class="text-on-surface-variant">48,200 XP</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Rank 1 -->
+<div class="order-1 md:order-2 flex flex-col items-center justify-end h-full">
+<div class="glass-card w-full p-lg rounded-xl text-center relative border-t-2 border-primary shadow-[0_0_40px_rgba(208,188,255,0.15)] scanline">
+<div class="absolute -top-16 left-1/2 -translate-x-1/2 w-32 h-32 rounded-full border-4 border-primary p-1 bg-background shadow-[0_0_30px_rgba(208,188,255,0.4)]">
+<img alt="Player 1" class="w-full h-full object-cover rounded-full" data-alt="A cinematic portrait of a female cyber-intelligence operative with glowing magenta iris implants and subtle facial cybernetics. She is backlit by a complex web of violet holographic data visualizations. The overall style is futuristic glassmorphism, with deep shadows and vibrant neon primary purple accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa11WuF3AHcXbyzs4CmQihybRLyQXChFBJGanVeppJCz4uMQIJT1e5lkKBFUJL0QPPcMU5EnufqAkorI8QAkgCV22QSUT4hLAj1L7PDxMULbO8m7Ze945ryg9i1xdpftCYvCe9iFy4ywbjaSvHeMxa-6xAq0CEnmn9XMvUgUjB0Rwhl9jl8Hq25QS06yvAXowd1qZJd4iYGE1BxWcQv6ei5QMb8DvL4a3nYhZbowmHJn7iV0avGlfgt-gR65bNjJurA8GyVsj4yY4"/>
+<div class="absolute -bottom-2 -right-2 bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg border-2 border-background">1</div>
+</div>
+<div class="mt-16">
+<span class="font-label-mono text-primary mb-base inline-block glow-sm">GRAND OPERATIVE</span>
+<h3 class="font-headline-lg text-on-surface">NEURAL_DRIFTER</h3>
+<div class="flex justify-center gap-md mt-sm text-label-mono">
+<span class="text-primary">LVL 99</span>
+<span class="text-on-surface-variant">72,550 XP</span>
+</div>
+<div class="mt-md pt-md border-t border-white/5 flex items-center justify-around">
+<div class="flex flex-col">
+<span class="text-[10px] text-on-surface-variant font-label-mono">AVG TIME</span>
+<span class="text-primary font-label-mono">12M 45S</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-on-surface-variant font-label-mono">SUCCESS</span>
+<span class="text-primary font-label-mono">98.2%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="order-3 md:order-3 flex flex-col items-center justify-end h-full pt-lg">
+<div class="glass-card w-full p-md rounded-xl text-center relative border-t-2 border-tertiary/40">
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full border-4 border-tertiary/20 p-1 bg-background shadow-[0_0_20px_rgba(255,176,205,0.2)]">
+<img alt="Player 3" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a youthful operative in a tech-integrated hoodie, surrounded by glowing floating digital artifacts and code snippets in pink and amber. The atmosphere is high-energy cyber-chic, featuring sharp focus and bokeh lights from a digital city in the background. Cyberpunk aesthetic, vibrant pink and dark obsidian." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJRVxIqzrYNB1uvhzxgquU-ex3kw5Ehq146loXBt3ImMfeXoskfERrfkrLdOWBqkpSVF8FITMSZ-xVCGo5NNbz82Xh8LMNhCoDApt1QsrnZC3-VjPsv_m2XnicN4Iki9l8R9jBU5ZfkOp_rMcIRDNs0qoVGrPxxX81Z7gq7BaJYHpuKmfCvr3xD68ctQo_QJ4T35kwRK3IU7cyOZPlU5-4hAkFUmeMJPhAdbggae6LhAbpuaBb6OZFgeoEnadZajBPJ0e2PFXaHwg"/>
+</div>
+<div class="mt-12">
+<span class="font-label-mono text-tertiary mb-base inline-block">RANK #3</span>
+<h3 class="font-headline-md text-on-surface">BIT_CRUSHER</h3>
+<div class="flex justify-center gap-md mt-sm text-label-mono">
+<span class="text-tertiary">LVL 74</span>
+<span class="text-on-surface-variant">39,100 XP</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Leaderboard List -->
+<div class="flex flex-col gap-base">
+<div class="hidden md:grid grid-cols-12 px-md py-base font-label-mono text-[10px] text-on-surface-variant tracking-widest uppercase">
+<div class="col-span-1">Rank</div>
+<div class="col-span-5">Operative</div>
+<div class="col-span-2 text-center">Level</div>
+<div class="col-span-2 text-center">Time Taken</div>
+<div class="col-span-2 text-right">Score (XP)</div>
+</div>
+<!-- Leaderboard Row: Current User -->
+<div class="grid grid-cols-12 items-center p-md rounded-xl bg-primary/10 border border-primary/40 laser-border group cursor-pointer transition-all">
+<div class="col-span-1 flex items-center gap-xs">
+<span class="font-headline-md text-primary">42</span>
+<span class="material-symbols-outlined text-primary text-[14px]">stat_2</span>
+</div>
+<div class="col-span-11 md:col-span-5 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full border border-primary/50 overflow-hidden shrink-0">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="Close up of a futuristic profile icon for a user, featuring soft lavender lighting and a metallic tactical collar. Dark tech background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLJSpfDL2mVWpyvvyRrcpIqY0r7ft_7u6a2roAJy0JLEZiG3IWm3zfggB1qQDjJUb5yQoZIqKsrhz_Qg3I-5WhneX_ZtNM6D7BJLuss2ZwBAsVcUpEapVgQCY3UoYufn3NRhD51-0aLNeSX5Q4LcOD9Z2Ew1LxVYBxv8w4MiZF6oHkOrb6-TAcPWiIAjD4qv_6Be2PR8WzSnsk-LLtc9e_v32ofMwZBPLkOlkSvjfZa9gmCsYYwh0qUirVg7LcYHfirp5iyeKjxUY"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface group-hover:text-primary transition-colors">YOU (ALPHA_OPERATIVE)</span>
+<span class="font-label-mono text-[10px] text-primary/60 tracking-tight">STATUS: ONLINE / SECTOR 7-G</span>
+</div>
+</div>
+<div class="hidden md:flex col-span-2 justify-center font-label-mono text-on-surface">42</div>
+<div class="hidden md:flex col-span-2 justify-center font-label-mono text-on-surface-variant">18m 22s</div>
+<div class="hidden md:flex col-span-2 justify-end font-label-mono text-primary font-bold">25,400</div>
+</div>
+<!-- Regular Rows -->
+<div class="grid grid-cols-12 items-center p-md rounded-xl glass-card border-white/5 hover:border-white/20 transition-all cursor-pointer group">
+<div class="col-span-1 font-headline-md text-on-surface-variant group-hover:text-on-surface">04</div>
+<div class="col-span-11 md:col-span-5 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden shrink-0">
+<img alt="Avatar 4" class="w-full h-full object-cover" data-alt="A portrait of a male tech specialist with high-end noise-cancelling headphones and glowing blue status lights. Moody lighting with deep blues and crisp highlights. Professional sci-fi aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWJAMhazpEGDxB7eXqphFabQPByxZmn5VJ_FhMIpj5Vr3tLFbHzEOe1N1UGR3soFooVnRxVDnHojIzlu274FQapRgRNV3kLTOFBOvNYbHtpj4H1kpEseTy1yFvBPESxbgJo--_JFC_4ktYL0W2v23rz2sgrMKwsRi16gXzXMuVyMi_zXr_1_IrMR_qqFu50FKzZvcVhkk4JIBduxreYKjh1D4I1qin0yt0B-OCx2AvfNRnSCHxP77Vhy0Vjgz-29VwV35BeRXAVh4"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">SYNTH_WAVE</span>
+<span class="font-label-mono text-[10px] text-on-surface-variant">LAST SEEN: 2H AGO</span>
+</div>
+</div>
+<div class="hidden md:flex col-span-2 justify-center font-label-mono text-on-surface">68</div>
+<div class="hidden md:flex col-span-2 justify-center font-label-mono text-on-surface-variant">16m 45s</div>
+<div class="hidden md:flex col-span-2 justify-end font-label-mono text-on-surface font-bold">35,200</div>
+</div>
+<div class="grid grid-cols-12 items-center p-md rounded-xl glass-card border-white/5 hover:border-white/20 transition-all cursor-pointer group">
+<div class="col-span-1 font-headline-md text-on-surface-variant group-hover:text-on-surface">05</div>
+<div class="col-span-11 md:col-span-5 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden shrink-0">
+<img alt="Avatar 5" class="w-full h-full object-cover" data-alt="Digital art portrait of a female researcher with a sleek futuristic headset, set against a background of amber honeycombed patterns. High-tech, clean look with professional lighting and warm tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChkiqSrU7zcLwp534xrKCZOmhWGDJB0xz66dv64cwC81Cg8_LS9fg0DPQ6b892JFuXg6ZPoSEP6kNJbla1yS6HhK4-hbxhn40xYWB2pF3lmI_V1AXZCYjhwUNSyBWQ5WYUPNJC_v0qvSNIn0EOK2rGrglBajnbQIB1ZOLGBYRxyc40Vu5LwmTi38eHHYlPNzlGsfZcDBlkei95AlWCZpONSxauWi3PWfINkzIQNqfvbpv2DjGC8bJh4EJ0w2IMqbA3eZqPoJte4zE"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">DATA_GHOST</span>
+<span class="font-label-mono text-[10px] text-on-surface-variant">LAST SEEN: 5M AGO</span>
+</div>
+</div>
+<div class="hidden md:flex col-span-2 justify-center font-label-mono text-on-surface">61</div>
+<div class="hidden md:flex col-span-2 justify-center font-label-mono text-on-surface-variant">19m 10s</div>
+<div class="hidden md:flex col-span-2 justify-end font-label-mono text-on-surface font-bold">31,800</div>
+</div>
+<div class="grid grid-cols-12 items-center p-md rounded-xl glass-card border-white/5 hover:border-white/20 transition-all cursor-pointer group">
+<div class="col-span-1 font-headline-md text-on-surface-variant group-hover:text-on-surface">06</div>
+<div class="col-span-11 md:col-span-5 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden shrink-0">
+<img alt="Avatar 6" class="w-full h-full object-cover" data-alt="Portrait of a young male coder in a minimal tech lab, illuminated by soft blue and teal lights from nearby monitors. Crisp professional photography style with a futuristic edge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuqk9mVkHIaBXBsgU_HbEzU8yxcHCElAkKwaVdYa4u_XtRHALsxZFd5eqRa4L0Rq0MIpZwnXcoIftNr-G8090u3zcSbf95mN3mbYAt92SGSgDyD9RiCValX7BAkS4MdXrSBdLcJ3O05fpizAIyPgnmdQYB035mlU-1vrR_mrWOVk5Cmx9C92oELoWxqjXfl3UTGhRVNtJFtBbn-Z9oVrx0UyX02L6vyyTdO9wkOoHhVQURFQpSe1i_dL6ojv_H9RSWtUIvtQtVp-k"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">KRYPTO_KING</span>
+<span class="font-label-mono text-[10px] text-on-surface-variant">LAST SEEN: 1D AGO</span>
+</div>
+</div>
+<div class="hidden md:flex col-span-2 justify-center font-label-mono text-on-surface">59</div>
+<div class="hidden md:flex col-span-2 justify-center font-label-mono text-on-surface-variant">21m 02s</div>
+<div class="hidden md:flex col-span-2 justify-end font-label-mono text-on-surface font-bold">29,900</div>
+</div>
+</div>
+<!-- Pagination/Footer Stats -->
+<div class="mt-lg flex justify-between items-center px-md py-md border-t border-white/5">
+<span class="font-label-mono text-[12px] text-on-surface-variant">VIEWING PAGE 01 OF 250</span>
+<div class="flex gap-base">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-white/10 text-on-surface-variant hover:bg-white/5"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-primary/50 text-primary bg-primary/10">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-white/10 text-on-surface-variant hover:bg-white/5">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-white/10 text-on-surface-variant hover:bg-white/5">3</button>
+<span class="text-on-surface-variant flex items-center">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-white/10 text-on-surface-variant hover:bg-white/5"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 w-full h-10 bg-surface-container-highest border-t border-tertiary/20 flex items-center justify-between px-gutter z-50 overflow-hidden font-label-mono text-label-mono text-tertiary animate-pulse-slow">
+<div class="flex items-center gap-lg">
+<span>PROTOCOL V.2.4.0-ENCRYPTED</span>
+<div class="hidden md:flex gap-md text-on-surface-variant opacity-50">
+<span>SYSTEM: OPTIMAL</span>
+<span>ENCRYPTION: AES-256</span>
+<span>LATENCY: 14MS</span>
+</div>
+</div>
+<div class="flex items-center gap-base">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span>LIVE SYNC ACTIVE</span>
+</div>
+</footer>
+<script>
+        // Tab switching logic
+        const tabGlobal = document.getElementById('tab-global');
+        const tabFriends = document.getElementById('tab-friends');
+
+        tabFriends.addEventListener('click', () => {
+            tabFriends.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+            tabFriends.classList.remove('text-on-surface-variant');
+            tabGlobal.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            tabGlobal.classList.add('text-on-surface-variant');
+        });
+
+        tabGlobal.addEventListener('click', () => {
+            tabGlobal.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+            tabGlobal.classList.remove('text-on-surface-variant');
+            tabFriends.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            tabFriends.classList.add('text-on-surface-variant');
+        });
+
+        // Add scanline effect to whole page
+        const overlay = document.createElement('div');
+        overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.05) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.01), rgba(0, 255, 0, 0.005), rgba(0, 0, 255, 0.01));background-size: 100% 4px, 3px 100%;z-index:9999;';
+        document.body.appendChild(overlay);
+    </script>
+</body></html>

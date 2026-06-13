@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Interview Escape Room - Reception Room</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#23005c",
+                    "primary-fixed-dim": "#d0bcff",
+                    "outline-variant": "#494454",
+                    "surface-container-lowest": "#080d1d",
+                    "primary-fixed": "#e9ddff",
+                    "tertiary-container": "#f751a1",
+                    "secondary-container": "#0566d9",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-primary": "#3c0091",
+                    "on-background": "#dee1f9",
+                    "surface-container-low": "#161b2b",
+                    "on-primary-fixed-variant": "#5516be",
+                    "on-surface": "#dee1f9",
+                    "on-tertiary-fixed-variant": "#8c0053",
+                    "primary": "#d0bcff",
+                    "inverse-on-surface": "#2b3041",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#ffd9e4",
+                    "surface-bright": "#34394a",
+                    "on-tertiary-container": "#570032",
+                    "background": "#0e1323",
+                    "primary-container": "#a078ff",
+                    "surface": "#0e1323",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-tertiary-fixed": "#3e0022",
+                    "surface-container-highest": "#2f3446",
+                    "tertiary": "#ffb0cd",
+                    "on-secondary": "#002e6a",
+                    "on-surface-variant": "#cbc3d7",
+                    "outline": "#958ea0",
+                    "surface-variant": "#2f3446",
+                    "surface-tint": "#d0bcff",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#adc6ff",
+                    "surface-container": "#1a1f30",
+                    "inverse-surface": "#dee1f9",
+                    "on-secondary-container": "#e6ecff",
+                    "surface-container-high": "#25293a",
+                    "on-error": "#690005",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-primary-container": "#340080",
+                    "inverse-primary": "#6d3bd7",
+                    "on-secondary-fixed": "#001a42",
+                    "error-container": "#93000a",
+                    "tertiary-fixed-dim": "#ffb0cd",
+                    "surface-dim": "#0e1323",
+                    "on-tertiary": "#640039"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "xs": "4px",
+                    "margin-desktop": "64px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "md": "24px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "body-md": ["Geist"],
+                    "label-mono": ["JetBrains Mono"],
+                    "body-lg": ["Geist"],
+                    "headline-xl": ["Space Grotesk"],
+                    "headline-xl-mobile": ["Space Grotesk"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-mono": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(208, 188, 255, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(208, 188, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(208, 188, 255, 0); }
+        }
+        .pulse-effect {
+            animation: pulse-glow 2s infinite;
+        }
+        .glass-panel {
+            background: rgba(22, 27, 43, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(208, 188, 255, 0.1);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(208, 188, 255, 0.05) 50%);
+            background-size: 100% 4px;
+        }
+        .corner-bracket {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: #d0bcff;
+            opacity: 0.6;
+        }
+        .corner-tl { top: -4px; left: -4px; border-top: 2px solid; border-left: 2px solid; }
+        .corner-tr { top: -4px; right: -4px; border-top: 2px solid; border-right: 2px solid; }
+        .corner-bl { bottom: -4px; left: -4px; border-bottom: 2px solid; border-left: 2px solid; }
+        .corner-br { bottom: -4px; right: -4px; border-bottom: 2px solid; border-right: 2px solid; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md selection:bg-primary/30 selection:text-primary overflow-x-hidden">
+<!-- Top Navigation (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 max-w-[1440px] left-1/2 -translate-x-1/2 bg-surface/10 backdrop-blur-md dark:bg-surface/10 border-b border-outline-variant/20 shadow-[0_0_15px_rgba(208,188,255,0.1)]">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold tracking-tighter text-primary dark:text-primary-fixed-dim">Interview Escape Room</span>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="hidden md:flex flex-col items-end">
+<span class="text-label-mono font-label-mono text-tertiary tracking-widest">LEVEL 24</span>
+<span class="text-label-mono font-label-mono text-on-surface-variant/60">XP 12,450</span>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border border-primary/20 overflow-hidden bg-surface-container">
+<img alt="Player Profile" class="w-full h-full object-cover" data-alt="A futuristic profile avatar placeholder using high-contrast purple and obsidian tones, featuring a stylized human silhouette with digital circuit pattern overlays in a sleek tech-focused UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP-y4Zqh8aJMwx9eBKM89dU2lyqaOMaX2HcneSo2fUQ976RVsptscYIdUaoEJSM4m5gMiMDIEQIITs0v0fSN-H0R8AXHjKLxi2Qk2oPTgk8_7kMH1HV009A1uh980I80y9tAXjfax0QMsTdZq3IYzpohXkbexGHCfcxm_UN__eYGFBHVAoyCuKSB8VMO0bC-_FhZuIVcaznaDXKbraVjDDd6bxJ3POhuyh1Ek_F7DYIoQjcQQn06ogJDw3Lbd4upPOtQMExal1KtE"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content: Reception Room -->
+<main class="relative pt-[120px] pb-lg px-margin-mobile md:px-margin-desktop min-h-screen flex flex-col items-center justify-center overflow-hidden">
+<!-- Background Atmospheric Element -->
+<div class="absolute inset-0 z-0 pointer-events-none">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-secondary/5 blur-[100px] rounded-full"></div>
+<div class="absolute inset-0 scanline opacity-30"></div>
+</div>
+<div class="relative z-10 w-full max-w-4xl grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<!-- Left Side: Narrative/Visuals -->
+<div class="space-y-md">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-label-mono font-label-mono mb-4">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                    TECHNOVA LOBBY // SECTOR 01
+                </div>
+<h1 class="text-headline-xl-mobile md:text-headline-xl font-headline-xl text-on-surface leading-tight">
+                    Welcome to the <span class="text-primary">Digital Front Desk.</span>
+</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant/80 max-w-md">
+                    To proceed into the TechNova Encryption Vault, we require operative credentials. Please register your profile to begin the selection protocol.
+                </p>
+<!-- Status Indicators -->
+<div class="grid grid-cols-2 gap-gutter mt-lg">
+<div class="p-md glass-panel rounded-xl">
+<p class="text-label-mono font-label-mono text-outline uppercase tracking-tighter mb-1">System Status</p>
+<p class="text-headline-md font-headline-md text-primary">ONLINE</p>
+</div>
+<div class="p-md glass-panel rounded-xl">
+<p class="text-label-mono font-label-mono text-outline uppercase tracking-tighter mb-1">Candidates In</p>
+<p class="text-headline-md font-headline-md text-tertiary">1,204</p>
+</div>
+</div>
+</div>
+<!-- Right Side: Profile Form -->
+<div class="relative">
+<div class="corner-bracket corner-tl"></div>
+<div class="corner-bracket corner-tr"></div>
+<div class="corner-bracket corner-bl"></div>
+<div class="corner-bracket corner-br"></div>
+<div class="glass-panel p-xl rounded-2xl shadow-2xl relative overflow-hidden">
+<!-- Subtle shimmer effect -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-50"></div>
+<form class="space-y-gutter" id="profileForm">
+<div class="space-y-xs">
+<label class="text-label-mono font-label-mono text-primary/80 uppercase tracking-widest block pl-1" for="name">Operative Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300 font-body-md" id="name" name="name" placeholder="E.g. Alex Cipher" required="" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-mono font-label-mono text-primary/80 uppercase tracking-widest block pl-1" for="college">Training Academy</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface placeholder:text-on-surface-variant/30 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300 font-body-md" id="college" name="college" placeholder="E.g. MIT, Cyber Institute" required="" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-mono font-label-mono text-primary/80 uppercase tracking-widest block pl-1" for="skill">Current Skill Tier</label>
+<div class="relative group">
+<select class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-300 font-body-md appearance-none cursor-pointer" id="skill" name="skill" required="">
+<option disabled="" selected="" value="">Select Tier...</option>
+<option value="junior">Junior Operative</option>
+<option value="mid">Mid-Level Operative</option>
+<option value="senior">Senior Operative</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<div class="pt-md">
+<button class="pulse-effect w-full bg-primary text-on-primary-fixed font-headline-md py-4 rounded-xl font-bold uppercase tracking-widest hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-3 group" type="submit">
+<span>Enter Building</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<p class="text-[10px] text-center text-on-surface-variant/40 font-label-mono uppercase tracking-[0.2em]">
+                            Verification sequence active. By entering, you agree to TechNova's Neural Privacy Policy.
+                        </p>
+</form>
+</div>
+</div>
+</div>
+</main>
+<!-- Decorative Bottom Asset -->
+<div class="fixed bottom-0 left-0 w-full h-[307px] pointer-events-none z-0">
+<img alt="Cyberpunk Lobby" class="w-full h-full object-cover opacity-10 grayscale" data-alt="A cinematic, low-angle view of a futuristic corporate lobby with polished obsidian floors reflecting vibrant cyan and violet neon lights. The architecture features sleek, minimalist columns and floating holographic displays. Soft volumetric fog rolls across the floor, creating a moody, high-stakes atmosphere suitable for a tech-noir thriller." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApVEPZI7UhsHDFxZ4euW8VkLEoY_PR0Ss1vJLiqeiSlUCYnf90k3w4FrlYEFhhwozNJT4Nxayrj1Cp729mLHv_fDj6d6UclMUSXmyO61kwWzhiXzGSX3Hlv9NSFWlu2wRq0u560SoZX74Nj6Bv36g2-9J5KBG81DH_enLh9tY_0rzOm0xXbuzwrJliht5QDe_UZeLKTHck2xJLrJyIF9uCo7kf8szngQH6YY-_5tSLTj4QHbvI8-msHIn7vWgAzBAyo9BpxDG_nhM"/>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="fixed bottom-0 w-full py-4 px-margin-desktop flex justify-between items-center text-[10px] bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/10 z-50">
+<div class="text-tertiary dark:text-tertiary-fixed-dim font-label-mono uppercase tracking-widest">
+            © 2124 CYBER-RECRUIT COMMAND
+        </div>
+<div class="flex gap-lg font-label-mono">
+<a class="text-on-surface-variant/40 hover:text-tertiary transition-colors" href="#">PROTOCOL_v2.1</a>
+<a class="text-on-surface-variant/40 hover:text-tertiary transition-colors" href="#">SYSTEM_STATUS</a>
+<a class="text-on-surface-variant/40 hover:text-tertiary transition-colors" href="#">ENCRYPTION_KEY</a>
+</div>
+</footer>
+<script>
+        // Form Interaction
+        const form = document.getElementById('profileForm');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = '<span>Processing...</span><span class="material-symbols-outlined animate-spin">refresh</span>';
+            btn.classList.remove('pulse-effect');
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                // Animation for success
+                btn.innerHTML = '<span>Authorized</span><span class="material-symbols-outlined">check_circle</span>';
+                btn.style.backgroundColor = '#adc6ff'; // Secondary color
+                
+                // Logic to transition can go here
+                console.log('Profile Created. Entering TechNova...');
+            }, 1500);
+        });
+
+        // Background movement micro-interaction
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            const bgGlow = document.querySelector('.bg-primary\\/5');
+            if (bgGlow) {
+                bgGlow.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+            }
+        });
+    </script>
+</body></html>
